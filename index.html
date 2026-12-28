@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sổ Tay IELTS Plus • Học Từ Vựng, Mini Game & Phòng Nghe Chuyên Sâu</title>
+  <meta name="description" content="Nền tảng tự học từ vựng IELTS A1-A1+ phong cách Pastel Stationery: Flashcards 3D, 6 Mini-Games, Ngân hàng Câu hỏi & 7 Bài Đọc, cùng Phòng Luyện Nghe 4 Chế Độ." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            display: ['"Nunito"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          colors: {
+            canvas: '#FAF7F0',
+            paper: '#FFFDF9',
+            ink: '#25283D',
+            muted: '#6E7285',
+            mint: '#52B788',
+            mintSoft: '#E3F6EC',
+            mintDeep: '#1B6542',
+            lavender: '#8B78E6',
+            lavenderSoft: '#EFEBFD',
+            lavenderDeep: '#4A35A8',
+            skyP: '#569EE6',
+            skySoft: '#E5F1FD',
+            skyDeep: '#185899',
+            butter: '#F3C446',
+            butterSoft: '#FEF7DC',
+            butterDeep: '#8A6100',
+            coral: '#EE7E62',
+            coralSoft: '#FDEBE6',
+            coralDeep: '#B23A1D',
+            roseSoft: '#FCE8F1',
+            roseDeep: '#9D1D58'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =====================================================================
+       STICKY TOP HEADER (DESKTOP + MOBILE)
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-[#FAF7F0]/95 backdrop-blur-md border-b-[1.5px] border-ink">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+
+        <!-- Left: Brand + Learner Greeting + Topic Switcher -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <button id="brand-profile-btn" type="button" class="flex items-center gap-2.5 text-left group" title="Đổi tên người học">
+            <div class="w-10 h-10 rounded-2xl bg-[#FEF7DC] border-[1.5px] border-ink flex items-center justify-center text-xl shadow-[0_2px_0_#25283D] group-hover:-translate-y-0.5 transition">
+              📓
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span id="header-greeting" class="font-display font-black text-base sm:text-lg text-ink leading-none">Chào Hoàng</span>
+                <span class="text-coral text-sm">♡</span>
+                <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-mintSoft border border-mint/50 text-[10px] font-extrabold text-mintDeep">PLUS v2.0</span>
+              </div>
+              <p id="header-subtitle" class="text-[11px] text-muted font-medium mt-0.5">2 chủ đề • Sổ tay IELTS A1 → A1+</p>
+            </div>
+          </button>
+
+          <!-- Topic Switcher Dropdown -->
+          <div class="relative">
+            <select id="topic-switcher" aria-label="Chọn chủ đề học" class="appearance-none pl-3.5 pr-8 py-2 rounded-xl bg-white border-[1.5px] border-ink text-xs sm:text-sm font-extrabold text-ink shadow-[0_2px_0_#25283D] cursor-pointer focus:outline-none focus:bg-butterSoft transition">
+              <option value="school">🏫 Chủ đề: School & Education (Mới)</option>
+              <option value="plans">📅 Chủ đề: Changing Plans</option>
+              <option value="all">📚 Tất cả chủ đề (Tổng hợp)</option>
+            </select>
+            <span class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-black text-ink">▾</span>
+          </div>
+        </div>
+
+        <!-- Center: Desktop 6-Tab Pill Bar -->
+        <nav class="hidden lg:flex items-center p-1 rounded-2xl bg-[#EFE9DD] border-[1.5px] border-ink/20 gap-1" aria-label="Điều hướng chính">
+          <button data-tab="today" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
+            <span>🏠</span> Hôm nay
+          </button>
+          <button data-tab="flashcards" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
+            <span>🃏</span> Thẻ từ
+          </button>
+          <button data-tab="games" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
+            <span>🎮</span> Mini Game
+          </button>
+          <button data-tab="questions" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
+            <span>📝</span> Câu hỏi & Đọc
+          </button>
+          <button data-tab="listening" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
+            <span>🎧</span> Luyện Nghe
+          </button>
+          <button data-tab="bank" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
+            <span>📚</span> Kho từ
+          </button>
+        </nav>
+
+        <!-- Right: Gamification Stats & Tools -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Audio Speaking Equalizer Indicator -->
+          <div id="global-eq-pill" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-full bg-mintSoft border border-mint text-[11px] font-bold text-mintDeep">
+            <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+          </div>
+
+          <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-roseSoft border-[1.5px] border-ink text-xs font-extrabold text-roseDeep" title="Điểm tim tích lũy">
+            <span>♡</span>
+            <span id="header-hearts">0</span>
+          </div>
+          <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-butterSoft border-[1.5px] border-ink text-xs font-extrabold text-butterDeep" title="Chuỗi ngày học liên tiếp">
+            <span>🔥</span>
+            <span id="header-streak">1</span>
+          </div>
+          <button id="sfx-toggle-btn" type="button" class="w-9 h-9 rounded-full bg-white border-[1.5px] border-ink flex items-center justify-center text-sm hover:bg-skySoft transition" title="Bật/Tắt âm thanh hiệu ứng">
+            🔔
+          </button>
+          <button id="open-settings-btn" type="button" class="w-9 h-9 rounded-full bg-white border-[1.5px] border-ink flex items-center justify-center text-sm hover:bg-lavenderSoft transition" title="Cài đặt, Sao lưu & Khôi phục">
+            ⚙️
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MOBILE FIXED BOTTOM NAVIGATION
+       ===================================================================== -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FFFDF9]/98 backdrop-blur-md border-t-[1.5px] border-ink px-1.5 py-1.5 grid grid-cols-6 gap-1" aria-label="Điều hướng di động">
+    <button data-tab="today" class="nav-tab-mobile py-1.5 rounded-xl flex flex-col items-center justify-center text-[10px] font-extrabold transition">
+      <span class="text-base leading-none mb-0.5">🏠</span>
+      <span>Hôm nay</span>
+    </button>
+    <button data-tab="flashcards" class="nav-tab-mobile py-1.5 rounded-xl flex flex-col items-center justify-center text-[10px] font-extrabold transition">
+      <span class="text-base leading-none mb-0.5">🃏</span>
+      <span>Thẻ từ</span>
+    </button>
+    <button data-tab="games" class="nav-tab-mobile py-1.5 rounded-xl flex flex-col items-center justify-center text-[10px] font-extrabold transition">
+      <span class="text-base leading-none mb-0.5">🎮</span>
+      <span>Game</span>
+    </button>
+    <button data-tab="questions" class="nav-tab-mobile py-1.5 rounded-xl flex flex-col items-center justify-center text-[10px] font-extrabold transition">
+      <span class="text-base leading-none mb-0.5">📝</span>
+      <span>Câu hỏi</span>
+    </button>
+    <button data-tab="listening" class="nav-tab-mobile py-1.5 rounded-xl flex flex-col items-center justify-center text-[10px] font-extrabold transition">
+      <span class="text-base leading-none mb-0.5">🎧</span>
+      <span>Nghe</span>
+    </button>
+    <button data-tab="bank" class="nav-tab-mobile py-1.5 rounded-xl flex flex-col items-center justify-center text-[10px] font-extrabold transition">
+      <span class="text-base leading-none mb-0.5">📚</span>
+      <span>Kho từ</span>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       MAIN WORKSPACE CONTAINER
+       ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-5 sm:py-6">
+
+    <!-- ===================================================================
+         TAB 1: HÔM NAY (STATIONERY BENTO DASHBOARD)
+         =================================================================== -->
+    <section id="tab-today" class="tab-panel space-y-5">
+
+      <!-- Top Bento Row: Overall Mastery + 4 Pastel Quick-Action Tiles + Calendar -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Left 5 Cols: Topic Goal & Progress Bars -->
+        <div class="lg:col-span-5 bento-card p-5 flex flex-col justify-between space-y-4 bg-gradient-to-br from-[#FFFDF9] via-[#FFFDF9] to-[#E3F6EC]/45">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span id="dash-topic-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lavenderSoft border border-lavender/40 text-lavenderDeep text-xs font-extrabold">
+                🏫 Chủ đề School • IELTS A1 → A1+
+              </span>
+              <span id="dash-overall-pct" class="px-2.5 py-0.5 rounded-full bg-mintSoft border border-mint text-mintDeep text-xs font-black">0%</span>
+            </div>
+            <h2 id="dash-hero-title" class="font-display text-xl sm:text-2xl font-black text-ink mt-2.5 leading-snug">
+              Lộ trình Từ vựng, Đọc & Nghe Chủ đề Trường Học
+            </h2>
+            <p id="dash-hero-desc" class="text-xs text-muted mt-1 leading-relaxed">
+              Bao gồm trọn bộ từ vựng 6 trường nghĩa, collocations trọng tâm, 6 mini-game, ngân hàng câu hỏi & bài đọc 7 ngày cùng phòng luyện nghe 4 chế độ.
+            </p>
+          </div>
+
+          <!-- 3 Detailed Progress Meters -->
+          <div class="space-y-2.5 pt-1">
+            <div>
+              <div class="flex justify-between text-xs font-extrabold mb-1">
+                <span>🃏 Từ vựng & Collocations đã thuộc</span>
+                <span id="dash-vocab-stat" class="text-mintDeep">0 / 0 từ</span>
+              </div>
+              <div class="w-full h-2.5 bg-[#ECE5D8] rounded-full overflow-hidden border border-ink/15">
+                <div id="dash-vocab-bar" class="h-full bg-mint transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-extrabold mb-1">
+                <span>📝 Ngân hàng Câu hỏi Từ vựng & Ngữ pháp</span>
+                <span id="dash-quiz-stat" class="text-skyDeep">0 / 0 câu</span>
+              </div>
+              <div class="w-full h-2.5 bg-[#ECE5D8] rounded-full overflow-hidden border border-ink/15">
+                <div id="dash-quiz-bar" class="h-full bg-skyP transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-extrabold mb-1">
+                <span>🎧 Bài tập Luyện Nghe hoàn thành</span>
+                <span id="dash-listen-stat" class="text-lavenderDeep">0 / 0 bài</span>
+              </div>
+              <div class="w-full h-2.5 bg-[#ECE5D8] rounded-full overflow-hidden border border-ink/15">
+                <div id="dash-listen-bar" class="h-full bg-lavender transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle 4 Cols: 2x2 Pastel Action Cards -->
+        <div class="lg:col-span-4 grid grid-cols-2 gap-3.5">
+          <button id="tile-review-starred" type="button" class="bento-card bento-interactive p-4 bg-[#FCE8F1] text-left flex flex-col justify-between">
+            <div class="flex items-center justify-between w-full">
+              <span id="tile-starred-count" class="font-display text-2xl sm:text-3xl font-black text-ink">0</span>
+              <span class="text-xl">📌</span>
+            </div>
+            <div class="mt-3">
+              <div class="text-xs font-extrabold text-roseDeep">Từ cần ôn / Gắn sao</div>
+              <div class="text-[11px] font-bold text-ink/75 mt-0.5">Ôn ngay →</div>
+            </div>
+          </button>
+
+          <button id="tile-new-words" type="button" class="bento-card bento-interactive p-4 bg-[#FEF7DC] text-left flex flex-col justify-between">
+            <div class="flex items-center justify-between w-full">
+              <span id="tile-new-count" class="font-display text-2xl sm:text-3xl font-black text-ink">0</span>
+              <span class="text-xl">💡</span>
+            </div>
+            <div class="mt-3">
+              <div class="text-xs font-extrabold text-butterDeep">Từ mới chưa thuộc</div>
+              <div class="text-[11px] font-bold text-ink/75 mt-0.5">Mở thẻ học →</div>
+            </div>
+          </button>
+
+          <button id="tile-mistakes" type="button" class="bento-card bento-interactive p-4 bg-[#FDEBE6] text-left flex flex-col justify-between">
+            <div class="flex items-center justify-between w-full">
+              <span id="tile-mistake-count" class="font-display text-2xl sm:text-3xl font-black text-ink">0</span>
+              <span class="text-xl">⚠️</span>
+            </div>
+            <div class="mt-3">
+              <div class="text-xs font-extrabold text-coralDeep">Sổ tay lỗi sai</div>
+              <div class="text-[11px] font-bold text-ink/75 mt-0.5">Luyện lại câu sai →</div>
+            </div>
+          </button>
+
+          <button id="tile-games-score" type="button" class="bento-card bento-interactive p-4 bg-[#E3F6EC] text-left flex flex-col justify-between">
+            <div class="flex items-center justify-between w-full">
+              <span id="tile-best-score" class="font-display text-2xl sm:text-3xl font-black text-ink">0</span>
+              <span class="text-xl">🎮</span>
+            </div>
+            <div class="mt-3">
+              <div class="text-xs font-extrabold text-mintDeep">Kỷ lục Mini Game</div>
+              <div class="text-[11px] font-bold text-ink/75 mt-0.5">6 trò chơi →</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Right 3 Cols: Tear-Off Stationery Calendar Widget -->
+        <div class="lg:col-span-3 bento-card overflow-hidden flex flex-col">
+          <div class="bg-[#EE7E62] border-b-[1.5px] border-ink px-4 py-2 flex items-center justify-between text-white">
+            <span class="w-2.5 h-2.5 rounded-full bg-white/90 border border-ink"></span>
+            <span id="cal-month" class="font-display text-xs font-black uppercase tracking-widest">THÁNG 12</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-white/90 border border-ink"></span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col items-center justify-center text-center space-y-1.5 bg-[#FFFDF9]">
+            <div id="cal-day-num" class="font-display text-4xl font-black text-ink leading-none">29</div>
+            <div id="cal-weekday" class="text-xs font-bold text-muted">Thứ Ba</div>
+            <div class="w-10 h-0.5 bg-[#E5DDD0] my-1"></div>
+            <p id="cal-quote-en" class="text-xs font-extrabold italic text-ink leading-snug">
+              "Small daily improvements lead to stunning IELTS results."
+            </p>
+            <p id="cal-quote-vi" class="text-[11px] text-muted">
+              Tiến bộ nhỏ mỗi ngày tạo nên kết quả IELTS ấn tượng.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7-Day Roadmap Interactive Strip (School 7-Day Curriculum Navigator) -->
+      <div id="roadmap-strip-card" class="bento-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">🗺️</span>
+            <h3 class="font-display font-black text-base text-ink">Lộ trình 7 Ngày Học Theo Tài Liệu Gia Sư</h3>
+          </div>
+          <span class="text-xs font-bold text-muted">Chạm vào từng ngày để học Từ vựng, Bài đọc hoặc Bài nghe của ngày đó</span>
+        </div>
+        <div id="dash-roadmap-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Middle 3-Column Bento: Word of the Day + Daily Checklist + Quick 3-Card Flip & Lexical Fields -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- Left 4 Cols: Word of the Day -->
+        <div class="lg:col-span-4 bento-card washi-tape washi-lavender p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black uppercase tracking-wider text-lavenderDeep">✨ Từ vựng của ngày</span>
+            <button id="wotd-refresh-btn" type="button" class="px-2.5 py-1 rounded-lg bg-lavenderSoft text-lavenderDeep text-xs font-extrabold hover:bg-[#E1D9FA] transition">
+              Đổi từ ↻
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-[#EFEBFD] border-[1.5px] border-ink p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span id="wotd-field-badge" class="px-2.5 py-0.5 rounded-full bg-white border border-ink/20 text-[11px] font-extrabold text-ink"></span>
+              <span id="wotd-pos-badge" class="px-2 py-0.5 rounded-md bg-white/80 text-[11px] font-mono font-bold text-lavenderDeep"></span>
+            </div>
+            <div id="wotd-svg" class="w-full h-28 rounded-xl bg-white border border-ink/15 overflow-hidden flex items-center justify-center"></div>
+            <div>
+              <h3 id="wotd-term" class="font-display text-2xl font-black text-ink"></h3>
+              <p id="wotd-ipa" class="text-xs font-mono-ipa text-muted mt-0.5"></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button id="wotd-speak-btn" type="button" class="btn-tactile px-3 py-1.5 rounded-xl bg-white text-xs font-extrabold text-ink">🔊 Nghe</button>
+              <button id="wotd-slow-btn" type="button" class="btn-tactile px-3 py-1.5 rounded-xl bg-mintSoft text-xs font-extrabold text-mintDeep">🐢 Chậm</button>
+              <button id="wotd-open-fc" type="button" class="ml-auto text-xs font-extrabold text-lavenderDeep hover:underline">Mở thẻ →</button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 px-1">
+            <div id="wotd-vi" class="font-display text-lg font-black text-mintDeep"></div>
+            <p id="wotd-example" class="text-xs font-semibold text-ink leading-relaxed"></p>
+            <p id="wotd-example-vi" class="text-xs text-muted italic"></p>
+            <div id="wotd-tip" class="mt-2 p-2.5 rounded-xl bg-butterSoft/80 border border-butter/50 text-[11px] font-semibold text-ink"></div>
+          </div>
+        </div>
+
+        <!-- Middle 4 Cols: Daily Missions Checklist -->
+        <div class="lg:col-span-4 bento-card washi-tape washi-mint ruled-paper p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span>📋</span>
+              <h3 class="font-display font-black text-base text-ink">Việc hôm nay <span id="checklist-progress-badge" class="text-mintDeep">0/5</span></h3>
+            </div>
+            <button id="checklist-reset-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-ink/20 text-[11px] font-bold text-muted hover:text-ink">
+              ↺ Đặt lại
+            </button>
+          </div>
+
+          <div id="daily-checklist-list" class="space-y-2.5">
+            <!-- Populated dynamically -->
+          </div>
+
+          <p class="text-[11px] text-muted font-medium pt-1">
+            💡 Các nhiệm vụ sẽ tự động hoàn thành khi bạn học thẻ, chơi game, làm câu hỏi và luyện nghe — hoặc bạn có thể tự tích đánh dấu!
+          </p>
+        </div>
+
+        <!-- Right 4 Cols: Quick 3-Card Flip + Shortcut Grid -->
+        <div class="lg:col-span-4 space-y-5">
+          <div class="bento-card p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <button id="quick3-refresh-btn" type="button" class="w-7 h-7 rounded-lg bg-butterSoft border border-ink/30 text-xs font-black hover:bg-butter transition" title="Đổi 3 từ khác">↻</button>
+                <h3 class="font-display font-black text-base text-ink">Ôn nhanh 3 từ</h3>
+              </div>
+              <span class="text-[11px] font-bold text-muted">chạm thẻ để lật</span>
+            </div>
+            <div id="quick3-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <!-- 3 pastel mini flip cards -->
+            </div>
+          </div>
+
+          <!-- Rapid Module Launchers -->
+          <div class="grid grid-cols-2 gap-3">
+            <button data-goto-tab="listening" data-goto-sub="forms" type="button" class="quick-launch-btn bento-card bento-interactive p-3.5 bg-[#EFEBFD] text-left">
+              <div class="text-xl mb-1">📋</div>
+              <div class="font-display font-black text-xs sm:text-sm text-ink">Điền Biểu Mẫu Nghe</div>
+              <div class="text-[11px] text-lavenderDeep font-bold">8 bài IELTS Part 1–2 →</div>
+            </button>
+            <button data-goto-tab="listening" data-goto-sub="traps" type="button" class="quick-launch-btn bento-card bento-interactive p-3.5 bg-[#E5F1FD] text-left">
+              <div class="text-xl mb-1">🔢</div>
+              <div class="font-display font-black text-xs sm:text-sm text-ink">Bắt Bẫy Số & Đánh Vần</div>
+              <div class="text-[11px] text-skyDeep font-bold">35 bài luyện phản xạ →</div>
+            </button>
+            <button data-goto-tab="questions" data-goto-sub="reading" type="button" class="quick-launch-btn bento-card bento-interactive p-3.5 bg-[#FEF7DC] text-left">
+              <div class="text-xl mb-1">📖</div>
+              <div class="font-display font-black text-xs sm:text-sm text-ink">7 Bài Đọc IELTS</div>
+              <div class="text-[11px] text-butterDeep font-bold">Làm bài & soi Clue →</div>
+            </button>
+            <button data-goto-tab="games" data-goto-sub="scramble" type="button" class="quick-launch-btn bento-card bento-interactive p-3.5 bg-[#E3F6EC] text-left">
+              <div class="text-xl mb-1">🔤</div>
+              <div class="font-display font-black text-xs sm:text-sm text-ink">Xếp Chữ & Ghép Câu</div>
+              <div class="text-[11px] text-mintDeep font-bold">Chơi Mini Game mới →</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bento: Lexical Fields Progress Grid -->
+      <div class="bento-card washi-tape washi-butter p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-display font-black text-lg text-ink">🌿 Tiến độ theo Nhánh Từ Vựng (Lexical Fields)</h3>
+            <p class="text-xs text-muted">Chạm vào một nhánh từ để mở bộ thẻ Flashcards chuyên sâu của nhánh đó.</p>
+          </div>
+          <button id="dash-add-word-btn" type="button" class="btn-tactile px-3.5 py-1.5 rounded-xl bg-mintSoft text-mintDeep text-xs font-extrabold">
+            + Thêm từ mới
+          </button>
+        </div>
+        <div id="dash-fields-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 2: THẺ TỪ (3D FLASHCARDS + SPACED REPETITION)
+         =================================================================== -->
+    <section id="tab-flashcards" class="tab-panel hidden space-y-5">
+      <!-- Filter Toolbar -->
+      <div class="bento-card p-4 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="fc-filter-day" class="px-3 py-2 rounded-xl bg-canvas border-[1.5px] border-ink/30 text-xs sm:text-sm font-bold text-ink">
+            <option value="all">📅 Tất cả các ngày</option>
+            <option value="Tổng hợp">📌 50 Từ cốt lõi</option>
+            <option value="Ngày 1">Ngày 1</option>
+            <option value="Ngày 2">Ngày 2</option>
+            <option value="Ngày 3">Ngày 3</option>
+            <option value="Ngày 4">Ngày 4</option>
+            <option value="Ngày 5">Ngày 5</option>
+            <option value="Ngày 6">Ngày 6</option>
+            <option value="Ngày 7">Ngày 7</option>
+          </select>
+
+          <select id="fc-filter-type" class="px-3 py-2 rounded-xl bg-canvas border-[1.5px] border-ink/30 text-xs sm:text-sm font-bold text-ink">
+            <option value="all">Tất cả (Từ + Cụm từ)</option>
+            <option value="keyword">🔑 Chỉ Key Words</option>
+            <option value="collocation">🔗 Chỉ Collocations</option>
+          </select>
+
+          <select id="fc-filter-field" class="px-3 py-2 rounded-xl bg-canvas border-[1.5px] border-ink/30 text-xs sm:text-sm font-bold text-ink">
+            <option value="all">🌿 Tất cả nhánh từ</option>
+          </select>
+
+          <select id="fc-filter-status" class="px-3 py-2 rounded-xl bg-canvas border-[1.5px] border-ink/30 text-xs sm:text-sm font-bold text-ink">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="unlearned">🌱 Chưa thuộc</option>
+            <option value="starred">⭐ Đánh dấu cần ôn</option>
+            <option value="learned">✓ Đã thuộc</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="fc-shuffle-btn" type="button" class="btn-tactile px-3.5 py-2 rounded-xl bg-butterSoft text-butterDeep text-xs font-extrabold">
+            🔀 Xáo trộn
+          </button>
+          <label class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-canvas border border-ink/20 text-xs font-bold cursor-pointer select-none">
+            <input id="fc-autospeak" type="checkbox" class="w-4 h-4 accent-[#52B788]" />
+            <span>Tự động đọc</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="fc-empty-box" class="hidden bento-card p-10 text-center space-y-3 max-w-xl mx-auto">
+        <div class="text-4xl">🎉</div>
+        <h3 class="font-display text-xl font-black text-ink">Không có thẻ nào trong bộ lọc này!</h3>
+        <p class="text-xs sm:text-sm text-muted">Bạn đã thuộc hết các từ trong mục này hoặc chưa gắn sao từ nào. Hãy đặt lại bộ lọc để học tiếp nhé.</p>
+        <button id="fc-reset-filters" type="button" class="btn-tactile px-4 py-2 rounded-xl bg-mint text-white text-xs font-extrabold">
+          Xem tất cả thẻ từ
+        </button>
+      </div>
+
+      <!-- Flashcard Stage -->
+      <div id="fc-stage" class="max-w-2xl mx-auto space-y-4">
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-2">
+            <span id="fc-counter" class="font-display font-black text-sm sm:text-base text-ink">1 / 130</span>
+            <span id="fc-topic-tag" class="px-2.5 py-0.5 rounded-full bg-white border border-ink/25 text-[11px] font-bold text-muted"></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="fc-status-pill" class="px-3 py-1 rounded-full text-xs font-extrabold"></span>
+            <button id="fc-star-btn" type="button" class="w-9 h-9 rounded-xl bg-white border-[1.5px] border-ink flex items-center justify-center text-base hover:bg-butterSoft transition" title="Gắn sao từ cần ôn kỹ (Phím F)">
+              ☆
+            </button>
+          </div>
+        </div>
+
+        <!-- 3D Card -->
+        <div class="perspective-1200">
+          <div id="fc-card-inner" class="flip-3d-inner cursor-pointer" tabindex="0" role="button" aria-label="Lật thẻ từ vựng">
+            <!-- FRONT -->
+            <div class="flip-3d-face p-5 sm:p-7 justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span id="fc-type-pill" class="px-3 py-1 rounded-full text-xs font-extrabold"></span>
+                  <span id="fc-field-pill" class="px-3 py-1 rounded-full text-xs font-extrabold border"></span>
+                </div>
+                <span id="fc-day-pill" class="px-2.5 py-0.5 rounded-lg bg-canvas border border-ink/15 text-xs font-bold text-muted"></span>
+              </div>
+
+              <div id="fc-svg-box" class="my-3 w-full h-40 sm:h-44 rounded-2xl bg-canvas border-[1.5px] border-ink/15 overflow-hidden flex items-center justify-center"></div>
+
+              <div class="text-center space-y-1.5">
+                <h2 id="fc-term" class="font-display text-2xl sm:text-4xl font-black text-ink tracking-tight"></h2>
+                <p id="fc-pos-ipa" class="text-sm sm:text-base font-mono-ipa text-muted font-semibold"></p>
+              </div>
+
+              <div class="pt-3 flex items-center justify-center gap-2.5">
+                <button id="fc-speak-normal" type="button" class="btn-tactile px-4 py-2 rounded-xl bg-skySoft text-skyDeep text-xs sm:text-sm font-extrabold">
+                  🔊 Nghe chuẩn
+                </button>
+                <button id="fc-speak-slow" type="button" class="btn-tactile px-4 py-2 rounded-xl bg-lavenderSoft text-lavenderDeep text-xs sm:text-sm font-extrabold">
+                  🐢 Nghe chậm
+                </button>
+              </div>
+
+              <p class="text-center text-[11px] font-bold text-muted pt-2">
+                Chạm vào thẻ hoặc nhấn phím <kbd class="px-1.5 py-0.5 rounded bg-canvas border border-ink/20">Space</kbd> để lật xem nghĩa
+              </p>
+            </div>
+
+            <!-- BACK -->
+            <div class="flip-3d-face flip-3d-back p-5 sm:p-7 justify-between space-y-3">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-3 border-b border-ink/10 pb-3">
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-muted">Nghĩa tiếng Việt</span>
+                    <h3 id="fc-vi" class="font-display text-2xl sm:text-3xl font-black text-mintDeep mt-0.5"></h3>
+                    <p id="fc-back-term" class="text-xs font-mono-ipa text-muted mt-0.5"></p>
+                  </div>
+                  <button id="fc-back-speak" type="button" class="btn-tactile w-10 h-10 rounded-xl bg-skySoft text-skyDeep font-bold shrink-0">🔊</button>
+                </div>
+
+                <div>
+                  <span class="text-xs font-extrabold text-lavenderDeep block mb-1.5">🔄 Từ liên quan & IELTS Paraphrase</span>
+                  <div id="fc-related-list" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-canvas border-[1.5px] border-ink/15 space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-skyDeep">💬 Câu ví dụ ngữ cảnh IELTS</span>
+                    <button id="fc-speak-example" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-ink/20 text-[11px] font-extrabold text-skyDeep hover:bg-skySoft">
+                      🔊 Nghe câu
+                    </button>
+                  </div>
+                  <p id="fc-example-en" class="text-sm font-bold text-ink leading-relaxed"></p>
+                  <p id="fc-example-vi" class="text-xs text-muted italic"></p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-butterSoft/85 border-[1.5px] border-butter/60">
+                  <span class="text-xs font-extrabold text-butterDeep block mb-0.5">💡 Gia sư IELTS lưu ý (Giới từ / Ngữ pháp / Bẫy)</span>
+                  <p id="fc-tip" class="text-xs sm:text-sm font-semibold text-ink leading-relaxed"></p>
+                </div>
+              </div>
+
+              <p class="text-center text-[11px] font-bold text-muted">Chạm vào thẻ để lật lại mặt trước</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Flashcard Action Controls -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          <button id="fc-prev-btn" type="button" class="btn-tactile px-3 py-2.5 rounded-xl bg-white text-xs sm:text-sm font-extrabold text-ink">
+            ← Trước
+          </button>
+          <button id="fc-again-btn" type="button" class="btn-tactile px-3 py-2.5 rounded-xl bg-coralSoft text-coralDeep text-xs sm:text-sm font-extrabold">
+            🔁 Chưa nhớ
+          </button>
+          <button id="fc-review-btn" type="button" class="btn-tactile px-3 py-2.5 rounded-xl bg-butterSoft text-butterDeep text-xs sm:text-sm font-extrabold">
+            ⭐ Cần ôn kỹ
+          </button>
+          <button id="fc-known-btn" type="button" class="btn-tactile px-3 py-2.5 rounded-xl bg-mint text-white text-xs sm:text-sm font-extrabold">
+            ✓ Đã thuộc
+          </button>
+          <button id="fc-next-btn" type="button" class="col-span-2 sm:col-span-1 btn-tactile px-3 py-2.5 rounded-xl bg-white text-xs sm:text-sm font-extrabold text-ink">
+            Sau →
+          </button>
+        </div>
+        <p class="text-center text-[11px] text-muted font-medium">
+          Phím tắt: <strong>Space</strong> Lật thẻ • <strong>← / →</strong> Chuyển thẻ • <strong>1</strong> Chưa nhớ • <strong>2</strong> Gắn sao • <strong>3</strong> Đã thuộc • <strong>S</strong> Nghe phát âm
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 3: MINI GAME (6 INTERACTIVE VOCABULARY & SPELLING GAMES)
+         =================================================================== -->
+    <section id="tab-games" class="tab-panel hidden space-y-5">
+      <!-- 6-Game Selector Bar -->
+      <div class="bento-card p-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-1.5" id="game-selector-bar">
+          <button data-game="speed" class="game-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+            ⚡ Phản xạ Tốc độ
+          </button>
+          <button data-game="match" class="game-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+            🧩 Ghép cặp Thần tốc
+          </button>
+          <button data-game="scramble" class="game-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+            🔤 Xếp chữ Đánh vần
+          </button>
+          <button data-game="builder" class="game-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+            🧱 Ghép Cụm & Đặt Câu
+          </button>
+          <button data-game="paraphrase" class="game-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+            🎯 Săn Từ Đồng Nghĩa
+          </button>
+          <button data-game="audio" class="game-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+            🎧 Tai Thính Đoán Từ
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1.5 rounded-full bg-butterSoft border border-ink/30 text-butterDeep text-xs font-black">
+            🏆 Kỷ lục cao nhất: <span id="games-global-best">0</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- GAME 1: SPEED QUIZ (ENDLESS OR 60S SPRINT) -->
+      <div id="game-panel-speed" class="game-panel max-w-2xl mx-auto space-y-4">
+        <div class="bento-card p-4 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="sq-direction" class="px-3 py-1.5 rounded-xl bg-canvas border border-ink/30 text-xs font-bold">
+              <option value="mixed">🔀 Trộn Anh ↔ Việt</option>
+              <option value="en-vi">🇬🇧 Tiếng Anh → Nghĩa Việt</option>
+              <option value="vi-en">🇻🇳 Nghĩa Việt → Tiếng Anh</option>
+            </select>
+            <select id="sq-field" class="px-3 py-1.5 rounded-xl bg-canvas border border-ink/30 text-xs font-bold">
+              <option value="all">🌿 Tất cả nhánh từ</option>
+            </select>
+            <button id="sq-sprint-btn" type="button" class="btn-tactile px-3 py-1.5 rounded-xl bg-coralSoft text-coralDeep text-xs font-extrabold">
+              ⏱️ Đua 60 giây
+            </button>
+          </div>
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-black">
+            <span id="sq-timer-pill" class="hidden px-2.5 py-1 rounded-full bg-coral text-white">⏱️ 60s</span>
+            <span class="text-mintDeep">Điểm: <span id="sq-score">0</span></span>
+            <span class="text-coralDeep">🔥 Combo: <span id="sq-streak">0</span></span>
+          </div>
+        </div>
+
+        <div class="bento-card p-5 sm:p-7 space-y-5">
+          <div class="flex items-center justify-between">
+            <span id="sq-badge" class="px-3 py-1 rounded-full bg-lavenderSoft text-lavenderDeep text-xs font-extrabold"></span>
+            <button id="sq-speak-btn" type="button" class="btn-tactile px-3 py-1 rounded-xl bg-skySoft text-skyDeep text-xs font-extrabold">🔊 Nghe</button>
+          </div>
+          <div>
+            <h3 id="sq-prompt" class="font-display text-xl sm:text-2xl font-black text-ink leading-snug"></h3>
+            <p id="sq-meta" class="text-xs font-mono-ipa text-muted mt-1"></p>
+          </div>
+          <div id="sq-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div id="sq-feedback" class="hidden rounded-2xl p-4 space-y-2 animate-pop border-[1.5px]">
+            <div id="sq-fb-title" class="font-display font-black text-base"></div>
+            <p id="sq-fb-tip" class="text-xs sm:text-sm text-ink"></p>
+            <button id="sq-next-btn" type="button" class="btn-tactile px-5 py-2 rounded-xl bg-ink text-white text-xs sm:text-sm font-extrabold">
+              Câu tiếp theo →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAME 2: MEMORY & SPEED MATCHING BOARD -->
+      <div id="game-panel-match" class="game-panel hidden max-w-3xl mx-auto space-y-4">
+        <div class="bento-card p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-black">
+            <span class="text-skyDeep">⏱️ <span id="mm-timer">00:00</span></span>
+            <span class="text-lavenderDeep">🎯 Lượt: <span id="mm-moves">0</span></span>
+            <span class="text-mintDeep">✓ Đã ghép: <span id="mm-found">0</span>/<span id="mm-total">6</span></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="mm-size" class="px-2.5 py-1.5 rounded-xl bg-canvas border border-ink/30 text-xs font-bold">
+              <option value="6">6 cặp từ</option>
+              <option value="8">8 cặp từ (Thử thách)</option>
+            </select>
+            <button id="mm-new-btn" type="button" class="btn-tactile px-3.5 py-1.5 rounded-xl bg-mint text-white text-xs font-extrabold">
+              🔄 Ván mới
+            </button>
+          </div>
+        </div>
+
+        <div class="bento-card p-5 sm:p-6">
+          <p class="text-xs text-muted text-center mb-4 font-semibold">
+            Chạm 1 thẻ <strong>Tiếng Anh</strong> ở cột trái và nối với <strong>Nghĩa tiếng Việt</strong> tương ứng ở cột phải!
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div id="mm-left" class="space-y-2.5"></div>
+            <div id="mm-right" class="space-y-2.5"></div>
+          </div>
+          <div id="mm-win-box" class="hidden mt-5 rounded-2xl bg-mintSoft border-[1.5px] border-ink p-5 text-center space-y-2 animate-pop">
+            <div class="text-3xl">🎉</div>
+            <h4 class="font-display text-lg font-black text-mintDeep">Tuyệt vời! Bạn đã ghép đúng toàn bộ bảng!</h4>
+            <p id="mm-win-text" class="text-xs sm:text-sm font-bold text-ink"></p>
+            <button id="mm-again-btn" type="button" class="btn-tactile px-4 py-2 rounded-xl bg-mint text-white text-xs font-extrabold">Chơi ván tiếp theo →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAME 3: WORD SCRAMBLE & SPELLING BEE (NEW!) -->
+      <div id="game-panel-scramble" class="game-panel hidden max-w-2xl mx-auto space-y-4">
+        <div class="bento-card p-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs sm:text-sm font-black text-ink">🔤 Xếp chữ Đánh vần Chuẩn IELTS</span>
+            <p class="text-[11px] text-muted">Chạm vào từng ô chữ cái (hoặc gõ bàn phím) để ghép đúng chính tả từ vựng.</p>
+          </div>
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-black">
+            <span class="text-mintDeep">Điểm: <span id="sc-score">0</span></span>
+            <span class="text-coralDeep">🔥 <span id="sc-streak">0</span></span>
+          </div>
+        </div>
+
+        <div class="bento-card p-5 sm:p-7 space-y-5 text-center">
+          <div class="flex items-center justify-between">
+            <span id="sc-field-badge" class="px-3 py-1 rounded-full bg-butterSoft text-butterDeep text-xs font-extrabold"></span>
+            <div class="flex items-center gap-2">
+              <button id="sc-speak-btn" type="button" class="btn-tactile px-3 py-1 rounded-xl bg-skySoft text-skyDeep text-xs font-extrabold">🔊 Nghe gợi ý</button>
+              <button id="sc-hint-btn" type="button" class="btn-tactile px-3 py-1 rounded-xl bg-butterSoft text-butterDeep text-xs font-extrabold">💡 Mở 1 chữ</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="text-xs font-bold uppercase tracking-wider text-muted">Nghĩa tiếng Việt</div>
+            <h3 id="sc-meaning" class="font-display text-2xl sm:text-3xl font-black text-ink"></h3>
+            <p id="sc-ipa" class="text-xs font-mono-ipa text-muted"></p>
+          </div>
+
+          <!-- Answer Slots -->
+          <div id="sc-answer-slots" class="min-h-[56px] p-3 rounded-2xl bg-canvas border-[1.5px] border-dashed border-ink/35 flex flex-wrap items-center justify-center gap-2"></div>
+
+          <!-- Letter Pool -->
+          <div id="sc-letter-pool" class="flex flex-wrap items-center justify-center gap-2 pt-1"></div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+            <button id="sc-clear-btn" type="button" class="px-3.5 py-2 rounded-xl bg-canvas border border-ink/25 text-xs font-extrabold text-muted hover:text-ink">⌫ Xóa xếp lại</button>
+            <button id="sc-check-btn" type="button" class="btn-tactile px-5 py-2 rounded-xl bg-mint text-white text-xs sm:text-sm font-extrabold">✓ Kiểm tra chính tả</button>
+            <button id="sc-skip-btn" type="button" class="px-3.5 py-2 rounded-xl bg-canvas border border-ink/25 text-xs font-extrabold text-muted hover:text-ink">Bỏ qua →</button>
+          </div>
+
+          <div id="sc-feedback" class="hidden rounded-2xl p-4 text-left space-y-1.5 border-[1.5px] animate-pop"></div>
+        </div>
+      </div>
+
+      <!-- GAME 4: COLLOCATION & SENTENCE BUILDER (NEW!) -->
+      <div id="game-panel-builder" class="game-panel hidden max-w-3xl mx-auto space-y-4">
+        <div class="bento-card p-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs sm:text-sm font-black text-ink">🧱 Xếp Cụm Từ & Đặt Câu Chuẩn Ngữ Pháp IELTS</span>
+            <p class="text-[11px] text-muted">Chạm các mảnh từ theo đúng thứ tự để tạo câu hoàn chỉnh đúng Collocation & Giới từ.</p>
+          </div>
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-black">
+            <span class="text-mintDeep">Điểm: <span id="sb-score">0</span></span>
+            <span class="text-lavenderDeep">Câu <span id="sb-progress">1/20</span></span>
+          </div>
+        </div>
+
+        <div class="bento-card p-5 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="sb-tag" class="px-3 py-1 rounded-full bg-lavenderSoft text-lavenderDeep text-xs font-extrabold"></span>
+            <button id="sb-speak-btn" type="button" class="btn-tactile px-3 py-1 rounded-xl bg-skySoft text-skyDeep text-xs font-extrabold">🔊 Nghe câu mẫu</button>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-butterSoft/70 border border-butter/60">
+            <div class="text-[11px] font-extrabold uppercase text-butterDeep">Nghĩa câu cần ghép</div>
+            <p id="sb-vi-prompt" class="font-display text-base sm:text-lg font-black text-ink mt-0.5"></p>
+          </div>
+
+          <!-- Built Sentence Zone -->
+          <div id="sb-built-zone" class="min-h-[64px] p-3.5 rounded-2xl bg-canvas border-[1.5px] border-ink/30 flex flex-wrap items-center gap-2"></div>
+
+          <!-- Shuffled Word Blocks -->
+          <div id="sb-word-bank" class="flex flex-wrap items-center gap-2"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-ink/10">
+            <button id="sb-reset-btn" type="button" class="px-3.5 py-2 rounded-xl bg-canvas border border-ink/25 text-xs font-extrabold text-muted hover:text-ink">↺ Xếp lại</button>
+            <div class="flex gap-2">
+              <button id="sb-check-btn" type="button" class="btn-tactile px-5 py-2 rounded-xl bg-mint text-white text-xs sm:text-sm font-extrabold">✓ Kiểm tra câu</button>
+              <button id="sb-next-btn" type="button" class="btn-tactile px-4 py-2 rounded-xl bg-white text-ink text-xs sm:text-sm font-extrabold">Câu khác →</button>
+            </div>
+          </div>
+
+          <div id="sb-feedback" class="hidden rounded-2xl p-4 space-y-1.5 border-[1.5px] animate-pop"></div>
+        </div>
+      </div>
+
+      <!-- GAME 5: IELTS PARAPHRASE HUNTER (NEW!) -->
+      <div id="game-panel-paraphrase" class="game-panel hidden max-w-2xl mx-auto space-y-4">
+        <div class="bento-card p-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs sm:text-sm font-black text-ink">🎯 Săn Cặp Từ Đồng Nghĩa (IELTS Paraphrase Hunter)</span>
+            <p class="text-[11px] text-muted">Kỹ năng sống còn cho IELTS Reading & Listening: Nhận diện từ trong bài đọc đã được đổi sang cụm nào trong câu hỏi!</p>
+          </div>
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-black">
+            <span class="text-mintDeep">Điểm: <span id="ph-score">0</span></span>
+            <span class="text-coralDeep">🔥 <span id="ph-streak">0</span></span>
+          </div>
+        </div>
+
+        <div class="bento-card p-5 sm:p-7 space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-roseSoft text-roseDeep text-xs font-extrabold">🔄 Tìm cụm đồng nghĩa / Paraphrase</span>
+            <button id="ph-speak-btn" type="button" class="btn-tactile px-3 py-1 rounded-xl bg-skySoft text-skyDeep text-xs font-extrabold">🔊 Nghe</button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-canvas border-[1.5px] border-ink text-center space-y-1">
+            <span class="text-[11px] font-extrabold uppercase text-muted">Trong bài xuất hiện cụm từ:</span>
+            <h3 id="ph-source-term" class="font-display text-2xl sm:text-3xl font-black text-lavenderDeep"></h3>
+            <p id="ph-source-hint" class="text-xs text-muted font-medium"></p>
+          </div>
+
+          <div id="ph-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+          <div id="ph-feedback" class="hidden rounded-2xl p-4 space-y-2 border-[1.5px] animate-pop"></div>
+        </div>
+      </div>
+
+      <!-- GAME 6: AUDIO REFLEX & SPELLING (UPGRADED!) -->
+      <div id="game-panel-audio" class="game-panel hidden max-w-2xl mx-auto space-y-4">
+        <div class="bento-card p-4 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button data-amode="choice" class="aq-mode-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-ink text-white">🎯 Nghe chọn nghĩa</button>
+            <button data-amode="type" class="aq-mode-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-canvas text-ink border border-ink/20">⌨️ Nghe gõ chính tả</button>
+          </div>
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-black">
+            <span class="text-mintDeep">Điểm: <span id="aq-score">0</span></span>
+            <span class="text-coralDeep">🔥 <span id="aq-streak">0</span></span>
+          </div>
+        </div>
+
+        <div class="bento-card p-6 sm:p-8 text-center space-y-5">
+          <div class="flex flex-col items-center gap-3">
+            <button id="aq-big-play" type="button" class="btn-tactile w-24 h-24 rounded-full bg-gradient-to-br from-[#8B78E6] to-[#569EE6] text-white text-4xl flex items-center justify-center">
+              🔊
+            </button>
+            <div class="flex items-center gap-2">
+              <button id="aq-normal-btn" type="button" class="btn-tactile px-3.5 py-1.5 rounded-xl bg-skySoft text-skyDeep text-xs font-extrabold">▶ Tốc độ chuẩn (1.0x)</button>
+              <button id="aq-slow-btn" type="button" class="btn-tactile px-3.5 py-1.5 rounded-xl bg-lavenderSoft text-lavenderDeep text-xs font-extrabold">🐢 Nghe chậm (0.7x)</button>
+            </div>
+          </div>
+
+          <!-- Multiple Choice Container -->
+          <div id="aq-choice-box" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left"></div>
+
+          <!-- Typing Dictation Container -->
+          <div id="aq-type-box" class="hidden max-w-md mx-auto space-y-3">
+            <p id="aq-type-clue" class="text-xs font-bold text-muted"></p>
+            <input id="aq-type-input" type="text" autocomplete="off" placeholder="Gõ từ hoặc cụm tiếng Anh bạn nghe được..." class="w-full px-4 py-3 rounded-xl bg-canvas border-[1.5px] border-ink text-center font-mono-ipa font-bold text-base focus:outline-none focus:bg-butterSoft" />
+            <div class="flex justify-center gap-2">
+              <button id="aq-type-hint-btn" type="button" class="px-3.5 py-2 rounded-xl bg-butterSoft border border-ink/25 text-xs font-extrabold text-butterDeep">💡 Gợi ý chữ đầu</button>
+              <button id="aq-type-submit" type="button" class="btn-tactile px-5 py-2 rounded-xl bg-mint text-white text-xs sm:text-sm font-extrabold">✓ Kiểm tra</button>
+            </div>
+          </div>
+
+          <div id="aq-feedback" class="hidden rounded-2xl p-4 text-left space-y-2 border-[1.5px] animate-pop"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 4: CÂU HỎI TỪ VỰNG & 7 BÀI ĐỌC IELTS (EXPANDED QUESTION HUB)
+         =================================================================== -->
+    <section id="tab-questions" class="tab-panel hidden space-y-5">
+      <!-- Sub-Mode Navigation -->
+      <div class="bento-card p-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button data-qtab="mcq" class="qhub-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+            🎯 Ngân hàng Câu hỏi Trắc nghiệm
+          </button>
+          <button data-qtab="cloze" class="qhub-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+            ✍️ Điền Từ & Sửa Lỗi Bẫy
+          </button>
+          <button data-qtab="reading" class="qhub-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+            📖 7 Bài Đọc IELTS Chuẩn
+          </button>
+        </div>
+        <span id="qhub-summary-badge" class="px-3 py-1.5 rounded-full bg-skySoft border border-skyP/40 text-skyDeep text-xs font-black"></span>
+      </div>
+
+      <!-- SUB-TAB A: CURATED MCQ QUESTION BANK (84 SCHOOL + 50 PLANS = 134 QUESTIONS) -->
+      <div id="qhub-panel-mcq" class="qhub-panel max-w-4xl mx-auto space-y-4">
+        <div class="bento-card p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5" id="qb-cat-bar">
+              <button data-qcat="all" class="qb-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold">Tất cả</button>
+              <button data-qcat="vocab" class="qb-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold">🔤 Từ vựng ngữ cảnh</button>
+              <button data-qcat="collocation" class="qb-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold">🔗 Collocation</button>
+              <button data-qcat="preposition" class="qb-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold">🎯 Giới từ & Bẫy</button>
+              <button data-qcat="paraphrase" class="qb-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold">🔄 Paraphrase IELTS</button>
+              <button data-qcat="grammar" class="qb-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold">📘 Ngữ pháp</button>
+              <button data-qcat="mistakes" class="qb-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold">⚠️ Chưa làm / Làm sai</button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <select id="qb-day-filter" class="px-2.5 py-1.5 rounded-xl bg-canvas border border-ink/30 text-xs font-bold">
+                <option value="all">Tất cả ngày</option>
+                <option value="Ngày 1">Ngày 1</option>
+                <option value="Ngày 2">Ngày 2</option>
+                <option value="Ngày 3">Ngày 3</option>
+                <option value="Ngày 4">Ngày 4</option>
+                <option value="Ngày 5">Ngày 5</option>
+                <option value="Ngày 6">Ngày 6</option>
+                <option value="Ngày 7">Ngày 7</option>
+              </select>
+              <button id="qb-reset-btn" type="button" class="px-3 py-1.5 rounded-xl bg-coralSoft text-coralDeep text-xs font-extrabold hover:opacity-90">
+                🔄 Làm lại
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between text-xs font-extrabold">
+            <span id="qb-stats-line">Đã làm: 0 / 84 • Đúng: 0 • Sai: 0</span>
+            <span id="qb-acc-line" class="text-mintDeep">Độ chính xác: 0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-[#ECE5D8] rounded-full overflow-hidden border border-ink/15">
+            <div id="qb-progress-bar" class="h-full bg-gradient-to-r from-[#52B788] to-[#569EE6] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="qb-empty-box" class="hidden bento-card p-8 text-center space-y-3">
+          <div class="text-4xl">🏆</div>
+          <h3 class="font-display text-xl font-black text-mintDeep">Tuyệt vời! Bạn đã hoàn thành đúng toàn bộ câu hỏi trong bộ lọc này!</h3>
+          <button id="qb-show-all-btn" type="button" class="btn-tactile px-4 py-2 rounded-xl bg-mint text-white text-xs font-extrabold">Xem tất cả câu hỏi</button>
+        </div>
+
+        <!-- Active Question Card -->
+        <div id="qb-card" class="bento-card p-5 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="qb-num-pill" class="px-3 py-1 rounded-full bg-ink text-white text-xs font-black">Câu 1</span>
+              <span id="qb-cat-pill" class="px-3 py-1 rounded-full text-xs font-extrabold"></span>
+              <span id="qb-tag-pill" class="px-3 py-1 rounded-full bg-canvas border border-ink/20 text-xs font-bold text-muted"></span>
+            </div>
+            <span id="qb-day-label" class="text-xs font-extrabold text-muted"></span>
+          </div>
+
+          <div class="space-y-1.5">
+            <h3 id="qb-question-text" class="font-display text-lg sm:text-2xl font-black text-ink leading-relaxed"></h3>
+            <p id="qb-hint-text" class="text-xs sm:text-sm text-muted font-medium"></p>
+          </div>
+
+          <div id="qb-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+          <!-- Tutor Explanation Box -->
+          <div id="qb-feedback-box" class="hidden rounded-2xl p-4 sm:p-5 space-y-2.5 border-[1.5px] animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="qb-fb-title" class="font-display font-black text-base"></div>
+              <div class="flex items-center gap-2">
+                <button id="qb-speak-sentence" type="button" class="btn-tactile px-3 py-1 rounded-xl bg-white text-skyDeep text-xs font-extrabold">
+                  🔊 Nghe câu hoàn chỉnh
+                </button>
+                <button id="qb-retry-btn" type="button" class="px-3 py-1 rounded-xl bg-white border border-ink/25 text-xs font-bold text-muted hover:text-ink">
+                  🔁 Thử lại
+                </button>
+              </div>
+            </div>
+            <p id="qb-fb-explain" class="text-xs sm:text-sm text-ink leading-relaxed font-medium"></p>
+          </div>
+
+          <!-- Prev / Random / Next -->
+          <div class="pt-3 border-t border-ink/10 flex flex-wrap items-center justify-between gap-2">
+            <button id="qb-prev-btn" type="button" class="btn-tactile px-4 py-2 rounded-xl bg-white text-xs sm:text-sm font-extrabold text-ink">← Câu trước</button>
+            <button id="qb-random-btn" type="button" class="btn-tactile px-4 py-2 rounded-xl bg-butterSoft text-butterDeep text-xs sm:text-sm font-extrabold">🎲 Ngẫu nhiên</button>
+            <button id="qb-next-btn" type="button" class="btn-tactile px-5 py-2 rounded-xl bg-mint text-white text-xs sm:text-sm font-extrabold">Câu tiếp theo →</button>
+          </div>
+        </div>
+
+        <!-- Question Map -->
+        <details class="bento-card overflow-hidden" open>
+          <summary class="px-5 py-3.5 cursor-pointer flex flex-wrap items-center justify-between gap-2 bg-canvas border-b border-ink/15 select-none">
+            <span class="font-display font-black text-sm text-ink">🗺️ Bảng chọn nhanh câu hỏi</span>
+            <div class="flex items-center gap-3 text-[11px] font-extrabold text-muted">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-mint inline-block"></span> Đúng</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-coral inline-block"></span> Sai</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#D8D0C2] inline-block"></span> Chưa làm</span>
+            </div>
+          </summary>
+          <div id="qb-map-grid" class="p-4 grid grid-cols-6 sm:grid-cols-12 gap-2"></div>
+        </details>
+      </div>
+
+      <!-- SUB-TAB B: ACTIVE CLOZE FILL-IN & ERROR CORRECTION DRILLS -->
+      <div id="qhub-panel-cloze" class="qhub-panel hidden max-w-4xl mx-auto space-y-4">
+        <div class="bento-card p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-display font-black text-base sm:text-lg text-ink">✍️ Bài tập Điền Từ, Giới Từ & Sửa Lỗi Bẫy Theo Ngày</h3>
+            <p class="text-xs text-muted">Chạm từ trong hộp gợi ý hoặc tự gõ vào chỗ trống để rèn trí nhớ chủ động (Active Recall).</p>
+          </div>
+          <div id="cloze-set-selector" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div id="cloze-workout-box" class="bento-card p-5 sm:p-6 space-y-5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- SUB-TAB C: 7-DAY INTERACTIVE IELTS READING WORKBOOK -->
+      <div id="qhub-panel-reading" class="qhub-panel hidden space-y-4">
+        <!-- Day Selector Pills -->
+        <div class="bento-card p-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div id="reading-day-pills" class="flex flex-wrap items-center gap-1.5"></div>
+          <div class="flex items-center gap-2">
+            <button id="reading-speak-passage" type="button" class="btn-tactile px-3 py-1.5 rounded-xl bg-skySoft text-skyDeep text-xs font-extrabold">
+              🔊 Nghe bài đọc
+            </button>
+            <button id="reading-toggle-clues" type="button" class="btn-tactile px-3 py-1.5 rounded-xl bg-butterSoft text-butterDeep text-xs font-extrabold">
+              🖍️ Tô sáng câu Clue
+            </button>
+          </div>
+        </div>
+
+        <!-- 2-Column IELTS Reading Split View -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Passage Column -->
+          <div class="lg:col-span-7 bento-card p-5 sm:p-6 space-y-4">
+            <div class="border-b border-ink/15 pb-3">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span id="rd-day-badge" class="px-2.5 py-0.5 rounded-full bg-lavenderSoft text-lavenderDeep text-xs font-extrabold"></span>
+                <span id="rd-type-badge" class="text-xs font-bold text-muted"></span>
+              </div>
+              <h3 id="rd-title" class="font-display text-xl sm:text-2xl font-black text-ink"></h3>
+            </div>
+
+            <!-- Inline Popup for clicked bold vocabulary in passage -->
+            <div id="rd-vocab-popup" class="hidden rounded-2xl bg-lavenderSoft border-[1.5px] border-ink p-3 flex items-center justify-between gap-3 animate-pop">
+              <div>
+                <span id="rd-pop-term" class="font-display font-black text-sm text-lavenderDeep"></span>
+                <span id="rd-pop-ipa" class="text-xs font-mono-ipa text-muted ml-1.5"></span>
+                <p id="rd-pop-vi" class="text-xs font-bold text-ink mt-0.5"></p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="rd-pop-speak" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-ink/20 text-xs font-bold">🔊</button>
+                <button id="rd-pop-close" type="button" class="px-2 py-1 text-xs font-bold text-muted">✕</button>
+              </div>
+            </div>
+
+            <div id="rd-passage-body" class="space-y-3.5 text-sm sm:text-[15px] leading-7 text-ink"></div>
+          </div>
+
+          <!-- IELTS Questions Column -->
+          <div class="lg:col-span-5 bento-card p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-ink/15 pb-2.5">
+              <h4 class="font-display font-black text-base text-ink">📝 Câu hỏi Chuẩn IELTS Reading</h4>
+              <span id="rd-score-badge" class="text-xs font-black text-mintDeep"></span>
+            </div>
+
+            <div id="rd-questions-list" class="space-y-4 max-h-[620px] overflow-y-auto pr-1"></div>
+
+            <div class="pt-3 border-t border-ink/15 flex flex-wrap items-center justify-between gap-2">
+              <button id="rd-submit-btn" type="button" class="btn-tactile px-5 py-2.5 rounded-xl bg-mint text-white text-xs sm:text-sm font-extrabold">
+                ✓ Chấm điểm & Giải thích
+              </button>
+              <button id="rd-reset-btn" type="button" class="px-3.5 py-2 rounded-xl bg-canvas border border-ink/25 text-xs font-extrabold text-muted hover:text-ink">
+                Làm lại bài này
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 5: PHÒNG LUYỆN NGHE CHUYÊN SÂU (4 LISTENING MODULES!)
+         =================================================================== -->
+    <section id="tab-listening" class="tab-panel hidden space-y-5">
+
+      <!-- Global Listening Controls & 4-Module Switcher -->
+      <div class="bento-card p-4 space-y-3.5 bg-gradient-to-r from-[#EFEBFD]/75 via-[#FFFDF9] to-[#E5F1FD]/75">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- 4 Listening Practice Modules -->
+          <div class="flex flex-wrap items-center gap-1.5" id="listen-module-bar">
+            <button data-lmod="dialogues" class="lmod-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+              🗣️ 1. Hội thoại & Độc thoại 5 Bước
+            </button>
+            <button data-lmod="forms" class="lmod-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+              📋 2. Điền Biểu Mẫu & Bản Đồ IELTS
+            </button>
+            <button data-lmod="traps" class="lmod-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+              🔢 3. Bắt Bẫy Số, Giờ & Đánh Vần
+            </button>
+            <button data-lmod="sentences" class="lmod-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+              ✍️ 4. Chép Chính Tả Cả Câu
+            </button>
+          </div>
+
+          <!-- Voice Accent & Playback Speed -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex p-1 rounded-xl bg-white border-[1.5px] border-ink/30">
+              <button data-accent="en-GB" class="accent-btn px-2.5 py-1 rounded-lg text-xs font-extrabold transition bg-butterSoft text-ink">🇬🇧 Anh-Anh</button>
+              <button data-accent="en-US" class="accent-btn px-2.5 py-1 rounded-lg text-xs font-extrabold transition text-muted">🇺🇸 Anh-Mỹ</button>
+            </div>
+            <div class="inline-flex p-1 rounded-xl bg-white border-[1.5px] border-ink/30">
+              <button data-rate="0.7" class="rate-btn px-2 py-1 rounded-lg text-xs font-extrabold transition text-muted">🐢 0.7x</button>
+              <button data-rate="0.85" class="rate-btn px-2 py-1 rounded-lg text-xs font-extrabold transition bg-mintSoft text-mintDeep">🚶 0.85x</button>
+              <button data-rate="1" class="rate-btn px-2 py-1 rounded-lg text-xs font-extrabold transition text-muted">🏃 1.0x</button>
+              <button data-rate="1.12" class="rate-btn px-2 py-1 rounded-lg text-xs font-extrabold transition text-muted">⚡ 1.1x</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===============================================================
+           LISTENING MODULE 1: 5-STEP DIALOGUES & MONOLOGUES
+           =============================================================== -->
+      <div id="lmod-panel-dialogues" class="lmod-panel space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Left Sidebar: Lesson Selector + Filters -->
+          <div class="lg:col-span-4 bento-card p-3.5 space-y-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button data-dlf="all" class="dlf-btn px-2.5 py-1 rounded-full text-xs font-extrabold bg-ink text-white">Tất cả</button>
+              <button data-dlf="A1" class="dlf-btn px-2.5 py-1 rounded-full text-xs font-extrabold bg-canvas text-ink border border-ink/20">A1</button>
+              <button data-dlf="A1+" class="dlf-btn px-2.5 py-1 rounded-full text-xs font-extrabold bg-canvas text-ink border border-ink/20">A1+</button>
+              <button data-dlf="todo" class="dlf-btn px-2.5 py-1 rounded-full text-xs font-extrabold bg-canvas text-ink border border-ink/20">Chưa xong</button>
+            </div>
+            <div id="dlg-list-box" class="space-y-2 max-h-[560px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Right Studio: Active 5-Step Dialogue -->
+          <div class="lg:col-span-8 space-y-4">
+            <div class="bento-card p-4 sm:p-5 space-y-4">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span id="dlg-level-pill" class="px-2.5 py-0.5 rounded-full bg-lavenderSoft text-lavenderDeep text-xs font-extrabold"></span>
+                    <span id="dlg-meta-text" class="text-xs font-bold text-muted"></span>
+                  </div>
+                  <h3 id="dlg-title" class="font-display text-lg sm:text-xl font-black text-ink"></h3>
+                  <p id="dlg-context" class="text-xs sm:text-sm text-muted mt-0.5"></p>
+                </div>
+                <button id="dlg-done-btn" type="button" class="btn-tactile px-3.5 py-1.5 rounded-xl text-xs font-extrabold shrink-0">
+                  ✓ Đánh dấu xong
+                </button>
+              </div>
+
+              <!-- Master Audio Player Bar -->
+              <div class="rounded-2xl bg-canvas border-[1.5px] border-ink/25 p-3.5 space-y-2.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="dlg-play-all" type="button" class="btn-tactile px-4 py-2 rounded-xl bg-mint text-white text-xs sm:text-sm font-extrabold">
+                    ▶ Phát toàn bài (2 giọng)
+                  </button>
+                  <button id="dlg-stop-btn" type="button" class="btn-tactile px-3.5 py-2 rounded-xl bg-coralSoft text-coralDeep text-xs sm:text-sm font-extrabold">
+                    ⏹ Dừng
+                  </button>
+                  <span id="dlg-status-text" class="text-xs font-extrabold text-skyDeep ml-auto">Sẵn sàng phát</span>
+                </div>
+                <div class="w-full h-2 bg-[#E4DCCD] rounded-full overflow-hidden">
+                  <div id="dlg-progress-bar" class="h-full bg-gradient-to-r from-[#52B788] to-[#8B78E6] transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <!-- 5-Step Switcher -->
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                <button data-dstep="1" class="dstep-btn p-2.5 rounded-xl border-[1.5px] text-left transition">
+                  <div class="text-[11px] font-black text-lavenderDeep">Bước 1</div>
+                  <div class="text-xs font-extrabold text-ink">Nghe & Quiz</div>
+                </button>
+                <button data-dstep="2" class="dstep-btn p-2.5 rounded-xl border-[1.5px] text-left transition">
+                  <div class="text-[11px] font-black text-skyDeep">Bước 2</div>
+                  <div class="text-xs font-extrabold text-ink">Điền từ khóa</div>
+                </button>
+                <button data-dstep="3" class="dstep-btn p-2.5 rounded-xl border-[1.5px] text-left transition">
+                  <div class="text-[11px] font-black text-butterDeep">Bước 3 (Mới)</div>
+                  <div class="text-xs font-extrabold text-ink">Sắp xếp thoại</div>
+                </button>
+                <button data-dstep="4" class="dstep-btn p-2.5 rounded-xl border-[1.5px] text-left transition">
+                  <div class="text-[11px] font-black text-mintDeep">Bước 4</div>
+                  <div class="text-xs font-extrabold text-ink">Soi lời thoại</div>
+                </button>
+                <button data-dstep="5" class="dstep-btn col-span-2 sm:col-span-1 p-2.5 rounded-xl border-[1.5px] text-left transition">
+                  <div class="text-[11px] font-black text-coralDeep">Bước 5</div>
+                  <div class="text-xs font-extrabold text-ink">Nhại giọng</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 1: Comprehension Quiz -->
+            <div id="dstep-panel-1" class="dstep-panel bento-card p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-display font-black text-base text-ink">🎯 Bước 1: Nghe bắt ý chính & Trả lời câu hỏi IELTS</h4>
+                <button id="dlg-peek-btn" type="button" class="px-3 py-1 rounded-xl bg-canvas border border-ink/20 text-xs font-bold text-muted hover:text-ink">
+                  👁️ Xem nhanh lời thoại
+                </button>
+              </div>
+              <div id="dlg-peek-box" class="hidden rounded-2xl bg-canvas border border-ink/15 p-3.5 text-xs space-y-1.5 max-h-48 overflow-y-auto"></div>
+              <div id="dlg-quiz-box" class="space-y-4"></div>
+              <div class="pt-3 border-t border-ink/10 flex flex-wrap items-center justify-between gap-2">
+                <button id="dlg-quiz-check" type="button" class="btn-tactile px-5 py-2 rounded-xl bg-mint text-white text-xs sm:text-sm font-extrabold">
+                  ✓ Kiểm tra đáp án
+                </button>
+                <span id="dlg-quiz-score" class="text-sm font-black text-mintDeep"></span>
+              </div>
+            </div>
+
+            <!-- Step 2: Keyword Cloze Dictation -->
+            <div id="dstep-panel-2" class="dstep-panel hidden bento-card p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-display font-black text-base text-ink">✍️ Bước 2: Nghe chép chính tả từ khóa & Collocations</h4>
+                  <p class="text-xs text-muted">Bấm 🔊 đầu mỗi câu để nghe riêng câu đó, bấm 💡 nếu cần gợi ý chữ cái đầu tiên.</p>
+                </div>
+                <span id="dlg-dict-best" class="px-3 py-1 rounded-full bg-butterSoft text-butterDeep text-xs font-extrabold"></span>
+              </div>
+              <div id="dlg-dict-lines" class="space-y-3"></div>
+              <div class="pt-3 border-t border-ink/10 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex gap-2">
+                  <button id="dlg-dict-check" type="button" class="btn-tactile px-5 py-2 rounded-xl bg-skyP text-white text-xs sm:text-sm font-extrabold">
+                    ✓ Chấm chính tả
+                  </button>
+                  <button id="dlg-dict-reset" type="button" class="px-3.5 py-2 rounded-xl bg-canvas border border-ink/20 text-xs font-extrabold text-muted hover:text-ink">
+                    Làm lại
+                  </button>
+                </div>
+                <span id="dlg-dict-score" class="text-sm font-black text-skyDeep"></span>
+              </div>
+            </div>
+
+            <!-- Step 3: NEW! Listen & Sequence Dialogue Order -->
+            <div id="dstep-panel-3" class="dstep-panel hidden bento-card p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-display font-black text-base text-ink">🧩 Bước 3: Nghe và Sắp xếp Trình tự Hội thoại</h4>
+                  <p class="text-xs text-muted">Nghe lại bài và chạm chọn các câu thoại bị xáo trộn theo đúng thứ tự xuất hiện từ đầu đến cuối!</p>
+                </div>
+                <button id="dlg-order-reset" type="button" class="px-3 py-1.5 rounded-xl bg-butterSoft text-butterDeep text-xs font-extrabold">🔀 Xáo lại</button>
+              </div>
+
+              <div class="space-y-2">
+                <div class="text-xs font-extrabold text-mintDeep">Thứ tự bạn đã chọn:</div>
+                <div id="dlg-order-picked" class="min-h-[60px] p-3 rounded-2xl bg-canvas border-[1.5px] border-dashed border-ink/30 space-y-2"></div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="text-xs font-extrabold text-muted">Các câu thoại cần sắp xếp (chạm để đưa lên trên):</div>
+                <div id="dlg-order-pool" class="space-y-2"></div>
+              </div>
+
+              <div id="dlg-order-feedback" class="hidden rounded-2xl p-3.5 text-xs sm:text-sm font-extrabold border-[1.5px] animate-pop"></div>
+            </div>
+
+            <!-- Step 4: Interactive Bilingual Transcript -->
+            <div id="dstep-panel-4" class="dstep-panel hidden bento-card p-5 space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="dlg-toggle-en" type="button" class="px-3 py-1.5 rounded-xl bg-canvas border border-ink/25 text-xs font-extrabold text-ink">👁️ Ẩn tiếng Anh</button>
+                <button id="dlg-toggle-vi" type="button" class="px-3 py-1.5 rounded-xl bg-mintSoft border border-mint text-xs font-extrabold text-mintDeep">🇻🇳 Đang hiện dịch Việt</button>
+                <span class="text-[11px] text-muted ml-auto font-medium">Chạm câu để nghe • Chạm từ tô vàng xem nghĩa</span>
+              </div>
+
+              <div id="dlg-word-popup" class="hidden rounded-2xl bg-lavenderSoft border-[1.5px] border-ink p-3 flex items-center justify-between gap-2 animate-pop">
+                <div>
+                  <span id="dlg-pop-term" class="font-display font-black text-sm text-lavenderDeep"></span>
+                  <span id="dlg-pop-ipa" class="text-xs font-mono-ipa text-muted ml-1.5"></span>
+                  <p id="dlg-pop-vi" class="text-xs font-bold text-ink mt-0.5"></p>
+                </div>
+                <button id="dlg-pop-close" type="button" class="px-2 py-1 text-xs font-bold text-muted">✕</button>
+              </div>
+
+              <div id="dlg-transcript-lines" class="space-y-3"></div>
+            </div>
+
+            <!-- Step 5: Shadowing & Role-Play -->
+            <div id="dstep-panel-5" class="dstep-panel hidden bento-card p-5 sm:p-6 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-display font-black text-base text-ink">🗣️ Bước 5: Phòng Nhại Giọng (Shadowing & Đóng Vai)</h4>
+                  <p class="text-xs text-muted">Nghe máy đọc mẫu từng câu rồi đọc to theo trong khoảng nghỉ để luyện phát âm & phản xạ nói.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <select id="shadow-pause-sec" class="px-2.5 py-1 rounded-xl bg-canvas border border-ink/25 text-xs font-bold">
+                    <option value="3">Nghỉ 3 giây</option>
+                    <option value="4">Nghỉ 4 giây</option>
+                    <option value="5">Nghỉ 5 giây</option>
+                  </select>
+                  <span id="shadow-counter" class="px-3 py-1 rounded-full bg-coralSoft text-coralDeep text-xs font-black">Câu 1 / 7</span>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-canvas border-2 border-ink p-5 sm:p-6 text-center space-y-3">
+                <span id="shadow-speaker" class="inline-block px-3 py-1 rounded-full bg-skySoft text-skyDeep text-xs font-black"></span>
+                <p id="shadow-en" class="font-display text-xl sm:text-2xl font-black text-ink leading-relaxed"></p>
+                <p id="shadow-vi" class="text-sm font-semibold text-mintDeep"></p>
+
+                <div id="shadow-wait-box" class="hidden pt-2 space-y-1.5">
+                  <div id="shadow-wait-label" class="text-xs font-black text-coralDeep">🎤 Đến lượt bạn đọc to theo!</div>
+                  <div class="w-full h-2.5 bg-[#E4DCCD] rounded-full overflow-hidden">
+                    <div id="shadow-wait-bar" class="h-full bg-coral transition-all duration-100" style="width: 100%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <button id="shadow-prev-btn" type="button" class="btn-tactile px-4 py-2 rounded-xl bg-white text-xs sm:text-sm font-extrabold">← Câu trước</button>
+                <button id="shadow-play-one" type="button" class="btn-tactile px-4 py-2 rounded-xl bg-skySoft text-skyDeep text-xs sm:text-sm font-extrabold">🔊 Nghe câu này</button>
+                <button id="shadow-auto-btn" type="button" class="btn-tactile px-4 py-2 rounded-xl bg-mint text-white text-xs sm:text-sm font-extrabold">▶ Tự động đọc + nghỉ</button>
+                <button id="shadow-next-btn" type="button" class="btn-tactile px-4 py-2 rounded-xl bg-white text-xs sm:text-sm font-extrabold">Câu sau →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===============================================================
+           LISTENING MODULE 2: IELTS PART 1 & 2 FORM / NOTE / TABLE / MAP COMPLETION (NEW!)
+           =============================================================== -->
+      <div id="lmod-panel-forms" class="lmod-panel hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Left: 8 IELTS Form/Note/Table/Map Tasks -->
+          <div class="lg:col-span-4 bento-card p-3.5 space-y-2.5">
+            <div class="px-1">
+              <h3 class="font-display font-black text-sm sm:text-base text-ink">📋 8 Đề Điền Biểu Mẫu & Bản Đồ IELTS</h3>
+              <p class="text-[11px] text-muted">Rèn kỹ năng nghe bắt thông tin chi tiết & tránh bẫy tự sửa lời (Self-correction traps) chuẩn IELTS Part 1–2.</p>
+            </div>
+            <div id="lform-selector-list" class="space-y-2 max-h-[540px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Right: Exam Sheet + Audio Player -->
+          <div class="lg:col-span-8 space-y-4">
+            <div class="bento-card p-4 sm:p-5 space-y-3.5">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span id="lform-part-badge" class="px-2.5 py-0.5 rounded-full bg-coralSoft text-coralDeep text-xs font-black">IELTS Listening Part 1</span>
+                    <span id="lform-limit-badge" class="px-2.5 py-0.5 rounded-full bg-butterSoft text-butterDeep text-xs font-black">NO MORE THAN TWO WORDS AND/OR A NUMBER</span>
+                  </div>
+                  <h3 id="lform-title" class="font-display text-lg sm:text-xl font-black text-ink"></h3>
+                  <p id="lform-desc" class="text-xs text-muted mt-0.5"></p>
+                </div>
+              </div>
+
+              <!-- Audio Bar with Line-by-Line Step Controls -->
+              <div class="rounded-2xl bg-canvas border-[1.5px] border-ink/25 p-3.5 space-y-2.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="lform-play-btn" type="button" class="btn-tactile px-4 py-2 rounded-xl bg-lavender text-white text-xs sm:text-sm font-extrabold">
+                    ▶ Phát bài nghe IELTS
+                  </button>
+                  <button id="lform-stop-btn" type="button" class="btn-tactile px-3.5 py-2 rounded-xl bg-coralSoft text-coralDeep text-xs sm:text-sm font-extrabold">
+                    ⏹ Dừng
+                  </button>
+                  <button id="lform-script-toggle" type="button" class="px-3 py-2 rounded-xl bg-white border border-ink/25 text-xs font-extrabold text-ink hover:bg-butterSoft">
+                    📜 Xem / Ẩn Transcript
+                  </button>
+                  <span id="lform-audio-status" class="text-xs font-extrabold text-lavenderDeep ml-auto">Sẵn sàng</span>
+                </div>
+                <div class="w-full h-2 bg-[#E4DCCD] rounded-full overflow-hidden">
+                  <div id="lform-audio-bar" class="h-full bg-lavender transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <!-- Exam Form Sheet -->
+              <div id="lform-sheet-body" class="ielts-exam-sheet p-5 space-y-3.5"></div>
+
+              <!-- Submit & Result -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                <div class="flex gap-2">
+                  <button id="lform-check-btn" type="button" class="btn-tactile px-5 py-2.5 rounded-xl bg-mint text-white text-xs sm:text-sm font-extrabold">
+                    ✓ Nộp bài & Soi bẫy IELTS
+                  </button>
+                  <button id="lform-reset-btn" type="button" class="px-3.5 py-2 rounded-xl bg-canvas border border-ink/25 text-xs font-extrabold text-muted hover:text-ink">
+                    Làm lại đề này
+                  </button>
+                </div>
+                <span id="lform-score-text" class="font-display font-black text-base text-mintDeep"></span>
+              </div>
+
+              <!-- Trap Explanations Box -->
+              <div id="lform-explanations" class="hidden space-y-2 pt-2"></div>
+
+              <!-- Full Transcript Box -->
+              <div id="lform-transcript-box" class="hidden rounded-2xl bg-canvas border-[1.5px] border-ink/20 p-4 space-y-2 text-xs sm:text-sm max-h-72 overflow-y-auto"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===============================================================
+           LISTENING MODULE 3: NUMBER, TIME, SPELLING & SELF-CORRECTION TRAP DRILLS (NEW!)
+           =============================================================== -->
+      <div id="lmod-panel-traps" class="lmod-panel hidden max-w-3xl mx-auto space-y-4">
+        <div class="bento-card p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display font-black text-base sm:text-lg text-ink">🔢 Luyện Phản Xạ Bắt Bẫy Số, Giờ, Đánh Vần & Đổi Ý Phút Chót</h3>
+              <p class="text-xs text-muted">Khắc phục lỗi mất điểm đáng tiếc nhất ở IELTS Listening Part 1 (13 vs 30, Tuesday vs Thursday, đánh vần tên & đổi thông tin).</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-mintSoft text-mintDeep text-xs font-black">
+              Đã vượt qua: <span id="trap-done-count">0</span> / <span id="trap-total-count">35</span>
+            </span>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5" id="trap-cat-bar">
+            <button data-tcat="all" class="trap-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-ink text-white">Tất cả (35)</button>
+            <button data-tcat="numbers" class="trap-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-canvas border border-ink/20">🔢 Số 13/30 & Mã phòng</button>
+            <button data-tcat="spelling" class="trap-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-canvas border border-ink/20">🔤 Đánh vần Tên & Mã SV</button>
+            <button data-tcat="time" class="trap-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-canvas border border-ink/20">⏰ Giờ giấc & Đổi ý (Self-correction)</button>
+            <button data-tcat="money" class="trap-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-canvas border border-ink/20">💰 Giá tiền, SĐT & Ngày tháng</button>
+          </div>
+        </div>
+
+        <div class="bento-card p-5 sm:p-7 space-y-5 text-center">
+          <div class="flex items-center justify-between">
+            <span id="trap-cat-pill" class="px-3 py-1 rounded-full bg-skySoft text-skyDeep text-xs font-extrabold"></span>
+            <span id="trap-counter" class="text-xs font-black text-muted">Bài 1 / 35</span>
+          </div>
+
+          <div class="space-y-2">
+            <p id="trap-question" class="font-display text-lg sm:text-xl font-black text-ink"></p>
+            <p class="text-xs text-muted">Chú ý nghe hết câu vì người nói có thể tự sửa lại thông tin ở vế sau!</p>
+          </div>
+
+          <div class="flex items-center justify-center gap-2.5">
+            <button id="trap-play-btn" type="button" class="btn-tactile px-5 py-3 rounded-2xl bg-lavender text-white text-sm font-extrabold flex items-center gap-2">
+              <span>🔊</span> Phát đoạn ghi âm
+            </button>
+            <button id="trap-slow-btn" type="button" class="btn-tactile px-4 py-3 rounded-2xl bg-butterSoft text-butterDeep text-xs sm:text-sm font-extrabold">
+              🐢 Nghe chậm 0.7x
+            </button>
+          </div>
+
+          <div class="max-w-md mx-auto space-y-3">
+            <input id="trap-input" type="text" autocomplete="off" placeholder="Nhập đáp án chính xác vào đây..." class="w-full px-4 py-3 rounded-xl bg-canvas border-2 border-ink text-center font-mono-ipa font-bold text-base focus:outline-none focus:bg-butterSoft" />
+            <div class="flex flex-wrap justify-center gap-2">
+              <button id="trap-prev-btn" type="button" class="btn-tactile px-3.5 py-2 rounded-xl bg-white text-xs font-extrabold">← Trước</button>
+              <button id="trap-check-btn" type="button" class="btn-tactile px-5 py-2 rounded-xl bg-mint text-white text-xs sm:text-sm font-extrabold">✓ Kiểm tra</button>
+              <button id="trap-random-btn" type="button" class="btn-tactile px-3.5 py-2 rounded-xl bg-butterSoft text-butterDeep text-xs font-extrabold">🎲 Ngẫu nhiên</button>
+              <button id="trap-next-btn" type="button" class="btn-tactile px-3.5 py-2 rounded-xl bg-white text-xs font-extrabold">Tiếp →</button>
+            </div>
+          </div>
+
+          <div id="trap-feedback" class="hidden rounded-2xl p-4 text-left space-y-1.5 border-[1.5px] animate-pop"></div>
+        </div>
+      </div>
+
+      <!-- ===============================================================
+           LISTENING MODULE 4: FULL-SENTENCE DICTATION TRAINER (NEW!)
+           =============================================================== -->
+      <div id="lmod-panel-sentences" class="lmod-panel hidden max-w-3xl mx-auto space-y-4">
+        <div class="bento-card p-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-display font-black text-base sm:text-lg text-ink">✍️ Luyện Nghe Chép Chính Tả Cả Câu (Sentence Dictation)</h3>
+            <p class="text-xs text-muted">Nghe câu hoàn chỉnh trích từ lộ trình 7 ngày và gõ lại. Hệ thống sẽ chấm từng từ một để bạn thấy rõ từ nào mình nghe lướt bị sót!</p>
+          </div>
+          <select id="sdict-day-filter" class="px-3 py-1.5 rounded-xl bg-canvas border border-ink/30 text-xs font-bold">
+            <option value="all">Tất cả 7 ngày (35 câu)</option>
+            <option value="Ngày 1">Ngày 1</option>
+            <option value="Ngày 2">Ngày 2</option>
+            <option value="Ngày 3">Ngày 3</option>
+            <option value="Ngày 4">Ngày 4</option>
+            <option value="Ngày 5">Ngày 5</option>
+            <option value="Ngày 6">Ngày 6</option>
+            <option value="Ngày 7">Ngày 7</option>
+          </select>
+        </div>
+
+        <div class="bento-card p-5 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="sdict-counter" class="px-3 py-1 rounded-full bg-ink text-white text-xs font-black">Câu 1 / 35</span>
+              <span id="sdict-day-badge" class="px-2.5 py-1 rounded-full bg-lavenderSoft text-lavenderDeep text-xs font-extrabold"></span>
+              <span id="sdict-wordcount" class="text-xs font-bold text-muted"></span>
+            </div>
+            <button id="sdict-hint-btn" type="button" class="px-3 py-1 rounded-xl bg-butterSoft border border-ink/20 text-butterDeep text-xs font-extrabold">
+              💡 Gợi ý khung từ & Nghĩa Việt
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5 py-2">
+            <button id="sdict-play-btn" type="button" class="btn-tactile px-5 py-3 rounded-2xl bg-skyP text-white text-sm font-extrabold">
+              🔊 Nghe câu (1.0x)
+            </button>
+            <button id="sdict-slow-btn" type="button" class="btn-tactile px-4 py-3 rounded-2xl bg-lavenderSoft text-lavenderDeep text-xs sm:text-sm font-extrabold">
+              🐢 Nghe chậm (0.7x)
+            </button>
+          </div>
+
+          <div id="sdict-hint-box" class="hidden p-3.5 rounded-2xl bg-butterSoft/70 border border-butter text-xs space-y-1"></div>
+
+          <textarea id="sdict-input" rows="3" placeholder="Gõ cả câu tiếng Anh bạn nghe được vào đây (nhấn Enter để chấm điểm)..." class="w-full p-4 rounded-2xl bg-canvas border-[1.5px] border-ink font-semibold text-sm sm:text-base focus:outline-none focus:bg-white"></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button id="sdict-prev-btn" type="button" class="btn-tactile px-4 py-2 rounded-xl bg-white text-xs sm:text-sm font-extrabold">← Câu trước</button>
+            <div class="flex gap-2">
+              <button id="sdict-check-btn" type="button" class="btn-tactile px-5 py-2 rounded-xl bg-mint text-white text-xs sm:text-sm font-extrabold">✓ So khớp từng từ</button>
+              <button id="sdict-reveal-btn" type="button" class="px-3.5 py-2 rounded-xl bg-canvas border border-ink/25 text-xs font-extrabold text-muted hover:text-ink">Xem đáp án</button>
+            </div>
+            <button id="sdict-next-btn" type="button" class="btn-tactile px-4 py-2 rounded-xl bg-white text-xs sm:text-sm font-extrabold">Câu tiếp →</button>
+          </div>
+
+          <!-- Word-by-Word Diff Output -->
+          <div id="sdict-diff-box" class="hidden rounded-2xl p-4 space-y-2 border-[1.5px] animate-pop"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 6: KHO TỪ & BẢNG ĐỒNG NGHĨA IELTS (LEXICAL BANK)
+         =================================================================== -->
+    <section id="tab-bank" class="tab-panel hidden space-y-5">
+      <div class="bento-card p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button data-bview="clusters" class="bview-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-ink text-white">
+            🌿 Theo Trường Từ Vựng
+          </button>
+          <button data-bview="table" class="bview-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-canvas text-ink border border-ink/20">
+            📋 Bảng Tra Cứu Chi Tiết
+          </button>
+          <button data-bview="paraphrases" class="bview-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-canvas text-ink border border-ink/20">
+            🔄 Bảng Cặp Từ Paraphrase IELTS
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="bank-add-word-btn" type="button" class="btn-tactile px-3.5 py-2 rounded-xl bg-mint text-white text-xs font-extrabold">
+            ➕ Thêm từ mới
+          </button>
+          <button id="bank-export-csv" type="button" class="btn-tactile px-3 py-2 rounded-xl bg-butterSoft text-butterDeep text-xs font-extrabold">
+            📤 Xuất CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="bento-card p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <input id="bank-search-input" type="text" placeholder="🔍 Tìm tiếng Anh, tiếng Việt, gợi ý..." class="px-3.5 py-2 rounded-xl bg-canvas border-[1.5px] border-ink/25 text-xs sm:text-sm font-semibold focus:outline-none focus:bg-white" />
+        <select id="bank-filter-field" class="px-3 py-2 rounded-xl bg-canvas border-[1.5px] border-ink/25 text-xs sm:text-sm font-bold">
+          <option value="all">🌿 Tất cả nhánh từ</option>
+        </select>
+        <select id="bank-filter-type" class="px-3 py-2 rounded-xl bg-canvas border-[1.5px] border-ink/25 text-xs sm:text-sm font-bold">
+          <option value="all">Tất cả loại từ</option>
+          <option value="keyword">🔑 Key Words</option>
+          <option value="collocation">🔗 Collocations</option>
+        </select>
+        <select id="bank-filter-status" class="px-3 py-2 rounded-xl bg-canvas border-[1.5px] border-ink/25 text-xs sm:text-sm font-bold">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="unlearned">🌱 Chưa thuộc</option>
+          <option value="starred">⭐ Đánh dấu sao</option>
+          <option value="learned">✓ Đã thuộc</option>
+        </select>
+      </div>
+
+      <!-- View 1: Clusters -->
+      <div id="bank-clusters-view" class="space-y-4"></div>
+
+      <!-- View 2: Table -->
+      <div id="bank-table-view" class="hidden bento-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#F2ECE1] border-b-[1.5px] border-ink text-[11px] font-black uppercase tracking-wider text-ink">
+                <th class="py-3 px-4">Từ vựng / Collocation</th>
+                <th class="py-3 px-4">Nghĩa tiếng Việt</th>
+                <th class="py-3 px-4 hidden md:table-cell">Nhánh từ & Ngày</th>
+                <th class="py-3 px-4 hidden lg:table-cell">Mẹo IELTS & Ví dụ</th>
+                <th class="py-3 px-4 text-right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="bank-table-tbody" class="divide-y divide-[#EAE2D3] text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+        <div id="bank-table-footer" class="px-4 py-3 bg-canvas border-t border-ink/15 text-xs font-extrabold text-muted"></div>
+      </div>
+
+      <!-- View 3: IELTS Paraphrase Pairs -->
+      <div id="bank-paraphrases-view" class="hidden bento-card p-5 space-y-4">
+        <div>
+          <h3 class="font-display font-black text-lg text-ink">🔄 Từ Điển Paraphrase (Từ Trong Bài ↔ Từ Trong Câu Hỏi IELTS)</h3>
+          <p class="text-xs text-muted">Nắm chắc các cặp đổi từ kinh điển này giúp bạn làm đúng cả IELTS Reading và IELTS Listening.</p>
+        </div>
+        <div id="bank-paraphrases-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       MODAL 1: THÊM TỪ VỰNG MỚI
+       ===================================================================== -->
+  <div id="modal-add-word" class="fixed inset-0 z-50 hidden bg-ink/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bento-card w-full max-w-lg p-6 max-h-[90vh] overflow-y-auto animate-pop">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-xl font-black text-ink">➕ Thêm Từ Vựng / Collocation Của Bạn</h3>
+        <button id="close-add-word-modal" type="button" class="w-8 h-8 rounded-full bg-canvas font-black text-muted hover:text-ink">✕</button>
+      </div>
+      <form id="form-add-word" class="space-y-3 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold text-muted mb-1">Chủ đề *</label>
+            <select name="topic" class="w-full px-3 py-2 rounded-xl bg-canvas border border-ink/30 font-bold">
+              <option value="school">🏫 School & Education</option>
+              <option value="plans">📅 Changing Plans</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-muted mb-1">Loại mục *</label>
+            <select name="type" class="w-full px-3 py-2 rounded-xl bg-canvas border border-ink/30 font-bold">
+              <option value="keyword">🔑 Key Word</option>
+              <option value="collocation">🔗 Collocation</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold text-muted mb-1">Từ / Cụm tiếng Anh *</label>
+            <input name="term" required placeholder="VD: blended learning" class="w-full px-3 py-2 rounded-xl bg-canvas border border-ink/30 font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-muted mb-1">Từ loại & IPA</label>
+            <div class="grid grid-cols-2 gap-1.5">
+              <input name="pos" placeholder="n / v / adj" class="w-full px-2.5 py-2 rounded-xl bg-canvas border border-ink/30" />
+              <input name="ipa" placeholder="/.../" class="w-full px-2.5 py-2 rounded-xl bg-canvas border border-ink/30 font-mono-ipa" />
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-muted mb-1">Nghĩa tiếng Việt *</label>
+          <input name="vi" required placeholder="VD: học tập kết hợp (trực tuyến + trên lớp)" class="w-full px-3 py-2 rounded-xl bg-canvas border border-ink/30 font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-muted mb-1">Nhánh từ vựng</label>
+          <select name="field" id="add-word-field-select" class="w-full px-3 py-2 rounded-xl bg-canvas border border-ink/30 font-bold"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-muted mb-1">Câu ví dụ tiếng Anh</label>
+          <input name="example" placeholder="Blended learning combines online lessons and classroom activities." class="w-full px-3 py-2 rounded-xl bg-canvas border border-ink/30" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-muted mb-1">Nghĩa câu ví dụ</label>
+          <input name="exampleVi" placeholder="Học kết hợp phối hợp bài học trực tuyến và hoạt động trên lớp." class="w-full px-3 py-2 rounded-xl bg-canvas border border-ink/30" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-muted mb-1">Mẹo nhớ / Giới từ / IELTS Paraphrase</label>
+          <input name="tip" placeholder="Paraphrase: a mix of both learning methods" class="w-full px-3 py-2 rounded-xl bg-canvas border border-ink/30" />
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" id="cancel-add-word" class="px-4 py-2 rounded-xl bg-canvas font-extrabold text-muted">Hủy</button>
+          <button type="submit" class="btn-tactile px-5 py-2 rounded-xl bg-mint text-white font-extrabold">Lưu vào sổ tay</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: CÀI ĐẶT, ĐỔI TÊN & SAO LƯU DỮ LIỆU
+       ===================================================================== -->
+  <div id="modal-settings" class="fixed inset-0 z-50 hidden bg-ink/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bento-card w-full max-w-md p-6 space-y-4 animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-xl font-black text-ink">⚙️ Cài đặt & Sao lưu Tiến độ</h3>
+        <button id="close-settings-modal" type="button" class="w-8 h-8 rounded-full bg-canvas font-black text-muted hover:text-ink">✕</button>
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-xs font-extrabold text-muted">Tên hiển thị trên sổ tay</label>
+        <div class="flex gap-2">
+          <input id="settings-name-input" type="text" placeholder="Hoàng" class="flex-1 px-3 py-2 rounded-xl bg-canvas border-[1.5px] border-ink/30 text-sm font-extrabold" />
+          <button id="settings-save-name" type="button" class="btn-tactile px-4 py-2 rounded-xl bg-mint text-white text-xs font-extrabold">Lưu tên</button>
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-canvas border border-ink/15 space-y-2.5">
+        <div class="text-xs font-extrabold text-ink">💾 Sao lưu & Chuyển máy tính</div>
+        <p class="text-[11px] text-muted">Xuất file JSON để mang toàn bộ tiến độ từ đã thuộc, chuỗi ngày học và điểm số sang máy tính hoặc điện thoại khác.</p>
+        <div class="flex flex-wrap gap-2">
+          <button id="settings-export-json" type="button" class="btn-tactile px-3.5 py-2 rounded-xl bg-skySoft text-skyDeep text-xs font-extrabold">
+            ⬇️ Tải file Sao lưu (.json)
+          </button>
+          <label class="btn-tactile px-3.5 py-2 rounded-xl bg-butterSoft text-butterDeep text-xs font-extrabold cursor-pointer">
+            ⬆️ Khôi phục từ file
+            <input id="settings-import-json" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-ink/10 flex items-center justify-between">
+        <button id="settings-reset-progress" type="button" class="px-3 py-1.5 rounded-xl bg-coralSoft text-coralDeep text-xs font-extrabold">
+          🗑️ Đặt lại tiến độ học
+        </button>
+        <button id="settings-done-btn" type="button" class="px-4 py-1.5 rounded-xl bg-ink text-white text-xs font-extrabold">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-20 lg:bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <footer class="mt-8 py-5 text-center text-xs text-muted border-t border-ink/15 bg-[#FAF7F0]/90">
+    Sổ Tay IELTS Plus v2.0 • Chủ đề <strong>School & Education</strong> + <strong>Changing Plans</strong> • Phong cách Pastel Stationery 🌿
+  </footer>
+
+  <!-- =====================================================================
+       MODULAR DATA & ENGINE SCRIPTS (WORKS ON BOTH FILE:// AND GITHUB PAGES!)
+       ===================================================================== -->
+  <script src="./js/data-school.js"></script>
+  <script src="./js/data-school-questions.js"></script>
+  <script src="./js/data-listening-dialogues.js"></script>
+  <script src="./js/data-listening-drills.js"></script>
+  <script src="./js/data-changing-plans.js"></script>
+  <script src="./js/app-listening.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
