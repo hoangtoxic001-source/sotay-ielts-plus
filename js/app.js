@@ -1233,6 +1233,264 @@
   let activeReadingIdx = 0;
   let showReadingClues = false;
 
+
+  // --- Personal reading annotations (stored separately for each topic + reading) ---
+  let readingNoteItems = [];
+  let readingNotesStorageKey = '';
+  let readingNotesVisible = true;
+  let pendingReadingSelection = null;
+  let editingReadingNoteId = '';
+  let selectedReadingNoteColor = 'yellow';
+
+  function getActiveReading() {
+    return (window.SCHOOL_READINGS || [])[activeReadingIdx] || null;
+  }
+
+  function getReadingNotesKey(rd) {
+    return 'sotay_ielts_reading_notes_v1:' + encodeURIComponent(state.topic || 'school') + ':' + encodeURIComponent(rd.id);
+  }
+
+  function getReadingNotesVisibilityKey(rd) {
+    return getReadingNotesKey(rd) + ':visibility';
+  }
+
+  function loadReadingNotes(rd) {
+    readingNotesStorageKey = getReadingNotesKey(rd);
+    try {
+      const saved = JSON.parse(localStorage.getItem(readingNotesStorageKey) || '[]');
+      readingNoteItems = Array.isArray(saved) ? saved : [];
+      readingNotesVisible = localStorage.getItem(getReadingNotesVisibilityKey(rd)) !== 'hidden';
+    } catch (e) {
+      readingNoteItems = [];
+      readingNotesVisible = true;
+    }
+    updateReadingNotesToggle();
+  }
+
+  function saveReadingNotes() {
+    if (!readingNotesStorageKey) return;
+    try {
+      localStorage.setItem(readingNotesStorageKey, JSON.stringify(readingNoteItems));
+    } catch (e) {
+      toast('Không thể lưu ghi chú. Bộ nhớ trình duyệt có thể đã đầy.', 'coral');
+    }
+  }
+
+  function updateReadingNotesToggle() {
+    const body = document.getElementById('rd-passage-body');
+    const button = document.getElementById('reading-toggle-notes');
+    if (body) body.classList.toggle('reading-notes-hidden', !readingNotesVisible);
+    if (button) {
+      button.textContent = readingNotesVisible ? '🙈 Ẩn ghi chú (Tự kiểm tra)' : '👁️ Hiện ghi chú';
+      button.setAttribute('aria-pressed', String(!readingNotesVisible));
+      button.title = readingNotesVisible ? 'Ẩn nghĩa để tự kiểm tra' : 'Hiện lại các ghi chú';
+    }
+  }
+
+  function updateReadingNoteColorUI() {
+    document.querySelectorAll('#rd-note-colors [data-note-color]').forEach(button => {
+      const active = button.dataset.noteColor === selectedReadingNoteColor;
+      button.classList.toggle('is-selected', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  function positionReadingNotePopup(anchorRect) {
+    const popup = document.getElementById('rd-note-popup');
+    popup.classList.remove('hidden');
+    popup.style.transform = 'translate(-50%, -100%)';
+    const popupRect = popup.getBoundingClientRect();
+    const margin = 12;
+    const centerX = anchorRect.left + (anchorRect.width / 2);
+    const left = Math.max(margin + popupRect.width / 2, Math.min(window.innerWidth - margin - popupRect.width / 2, centerX));
+    const canPlaceAbove = anchorRect.top > popupRect.height + 22;
+    const top = canPlaceAbove ? anchorRect.top - 10 : Math.min(window.innerHeight - popupRect.height - margin, anchorRect.bottom + 10);
+    popup.style.left = left + 'px';
+    popup.style.top = Math.max(margin, top) + 'px';
+    popup.style.transform = canPlaceAbove ? 'translate(-50%, -100%)' : 'translate(-50%, 0)';
+  }
+
+  function openReadingNotePopup(anchorRect, note) {
+    const popup = document.getElementById('rd-note-popup');
+    const input = document.getElementById('rd-note-input');
+    editingReadingNoteId = note ? String(note.id) : '';
+    if (!note) selectedReadingNoteColor = 'yellow';
+    else selectedReadingNoteColor = note.color || 'yellow';
+
+    document.getElementById('rd-note-popup-title').textContent = note ? 'Sửa ghi chú' : 'Thêm ghi chú';
+    input.value = note ? (note.note || '') : '';
+    document.getElementById('rd-note-delete').classList.toggle('hidden', !note);
+    document.getElementById('rd-note-save').textContent = note ? 'Lưu thay đổi' : 'Lưu';
+    updateReadingNoteColorUI();
+    positionReadingNotePopup(anchorRect);
+    input.focus({ preventScroll: true });
+  }
+
+  function closeReadingNotePopup() {
+    const popup = document.getElementById('rd-note-popup');
+    if (popup) popup.classList.add('hidden');
+    pendingReadingSelection = null;
+    editingReadingNoteId = '';
+  }
+
+  function getReadingTextOffset(root, targetNode, targetOffset) {
+    if (!targetNode || targetNode.nodeType !== Node.TEXT_NODE) return -1;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let total = 0;
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement && node.parentElement.closest('.reading-note-annotation')) continue;
+      if (node === targetNode) return total + Math.min(targetOffset, node.nodeValue.length);
+      total += node.nodeValue.length;
+    }
+    return -1;
+  }
+
+  function getReadingBoundaryAtOffset(root, target, preferNext) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let total = 0;
+    let last = null;
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement && node.parentElement.closest('.reading-note-annotation')) continue;
+      last = node;
+      const next = total + node.nodeValue.length;
+      if (target < next || (!preferNext && target === next)) {
+        return { node: node, offset: Math.max(0, target - total) };
+      }
+      total = next;
+    }
+    return last && target === total ? { node: last, offset: last.nodeValue.length } : null;
+  }
+
+  function getReadingTextWithoutNotes(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let result = '';
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement && node.parentElement.closest('.reading-note-annotation')) continue;
+      result += node.nodeValue;
+    }
+    return result;
+  }
+
+  function applyReadingNoteToParagraph(root, note) {
+    const fullText = getReadingTextWithoutNotes(root);
+    if (!Number.isInteger(note.start) || !Number.isInteger(note.end) || note.start < 0 || note.end <= note.start || note.end > fullText.length) return;
+    if (note.text && fullText.slice(note.start, note.end) !== note.text) return;
+
+    const start = getReadingBoundaryAtOffset(root, note.start, true);
+    const end = getReadingBoundaryAtOffset(root, note.end, false);
+    if (!start || !end) return;
+
+    const range = document.createRange();
+    range.setStart(start.node, start.offset);
+    range.setEnd(end.node, end.offset);
+
+    const blocked = Array.from(root.querySelectorAll('.reading-vocab-chip, .reading-note-ruby'));
+    if (blocked.some(element => range.intersectsNode(element))) return;
+
+    const fragment = range.extractContents();
+    const ruby = document.createElement('ruby');
+    ruby.className = 'reading-note-ruby';
+    ruby.dataset.rdNoteId = String(note.id);
+    ruby.dataset.noteColor = note.color || 'yellow';
+    ruby.setAttribute('tabindex', '0');
+    ruby.setAttribute('role', 'button');
+    ruby.setAttribute('aria-label', 'Ghi chú: ' + (note.note || note.text || 'từ đã đánh dấu'));
+
+    const base = document.createElement('span');
+    base.className = 'reading-note-base';
+    base.appendChild(fragment);
+
+    const annotation = document.createElement('rt');
+    annotation.className = 'reading-note-annotation';
+    annotation.textContent = note.note || '';
+    ruby.appendChild(base);
+    ruby.appendChild(annotation);
+    range.insertNode(ruby);
+  }
+
+  function openReadingNoteForSelection() {
+    const body = document.getElementById('rd-passage-body');
+    const selection = window.getSelection();
+    if (!selection || selection.isCollapsed || !selection.rangeCount) return;
+
+    const range = selection.getRangeAt(0).cloneRange();
+    const startNode = range.startContainer;
+    const endNode = range.endContainer;
+    const startElement = startNode.nodeType === Node.ELEMENT_NODE ? startNode : startNode.parentElement;
+    const endElement = endNode.nodeType === Node.ELEMENT_NODE ? endNode : endNode.parentElement;
+    const startParagraph = startElement && startElement.closest('[data-rd-paragraph-text]');
+    const endParagraph = endElement && endElement.closest('[data-rd-paragraph-text]');
+
+    if (!startParagraph || startParagraph !== endParagraph || !body.contains(startParagraph)) return;
+
+    const blocked = Array.from(startParagraph.querySelectorAll('.reading-vocab-chip, .reading-note-ruby'));
+    if (blocked.some(element => range.intersectsNode(element))) return;
+
+    const rawText = range.toString();
+    const trimmedText = rawText.trim();
+    if (!trimmedText) return;
+
+    let start = getReadingTextOffset(startParagraph, startNode, range.startOffset);
+    let end = getReadingTextOffset(startParagraph, endNode, range.endOffset);
+    if (start < 0 || end < 0) return;
+
+    start += rawText.length - rawText.trimStart().length;
+    end -= rawText.length - rawText.trimEnd().length;
+    if (end <= start) return;
+
+    pendingReadingSelection = {
+      paragraphIndex: Number(startParagraph.dataset.rdParagraphText),
+      start: start,
+      end: end,
+      text: trimmedText
+    };
+    openReadingNotePopup(range.getBoundingClientRect(), null);
+  }
+
+  function saveReadingNote() {
+    const noteText = document.getElementById('rd-note-input').value.trim();
+    if (editingReadingNoteId) {
+      const existing = readingNoteItems.find(item => String(item.id) === editingReadingNoteId);
+      if (existing) {
+        existing.note = noteText;
+        existing.color = selectedReadingNoteColor;
+      }
+    } else {
+      if (!pendingReadingSelection) return;
+      readingNoteItems.push({
+        id: 'rn-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7),
+        paragraphIndex: pendingReadingSelection.paragraphIndex,
+        start: pendingReadingSelection.start,
+        end: pendingReadingSelection.end,
+        text: pendingReadingSelection.text,
+        note: noteText,
+        color: selectedReadingNoteColor
+      });
+    }
+
+    saveReadingNotes();
+    closeReadingNotePopup();
+    const selection = window.getSelection();
+    if (selection) selection.removeAllRanges();
+    const rd = getActiveReading();
+    if (rd) renderReadingPassageText(rd);
+  }
+
+  function deleteReadingNote() {
+    if (!editingReadingNoteId) return;
+    readingNoteItems = readingNoteItems.filter(item => String(item.id) !== editingReadingNoteId);
+    saveReadingNotes();
+    closeReadingNotePopup();
+    const selection = window.getSelection();
+    if (selection) selection.removeAllRanges();
+    const rd = getActiveReading();
+    if (rd) renderReadingPassageText(rd);
+  }
+
+
   const QCAT_META = {
     vocab:       { label: '🔤 Từ vựng ngữ cảnh', cls: 'bg-skySoft text-skyDeep' },
     collocation: { label: '🔗 Collocation',     cls: 'bg-mintSoft text-mintDeep' },
@@ -1580,12 +1838,29 @@
   }
 
   function renderReadingPassageText(rd) {
+    closeReadingNotePopup();
+    loadReadingNotes(rd);
+
     const bodyEl = document.getElementById('rd-passage-body');
-    bodyEl.innerHTML = rd.paragraphs.map(p => `
-      <p>
-        ${p.label ? `<span class="inline-block px-2 py-0.5 rounded-md bg-butterSoft border border-ink/20 text-xs font-black mr-1.5">${esc(p.label)}</span>` : ''}
-        ${formatPassageParagraph(p.text, rd.clues, showReadingClues)}
-      </p>`).join('');
+    bodyEl.innerHTML = rd.paragraphs.map((p, pi) => {
+      const label = p.label
+        ? '<span class="inline-block px-2 py-0.5 rounded-md bg-butterSoft border border-ink/20 text-xs font-black mr-1.5">' + esc(p.label) + '</span>'
+        : '';
+      return '<p>' + label +
+        '<span class="rd-paragraph-text" data-rd-paragraph-text="' + pi + '">' +
+        formatPassageParagraph(p.text, rd.clues, showReadingClues) +
+        '</span></p>';
+    }).join('');
+
+    readingNoteItems
+      .slice()
+      .sort((a, b) => Number(b.paragraphIndex) - Number(a.paragraphIndex) || Number(b.start) - Number(a.start))
+      .forEach(note => {
+        const paragraph = bodyEl.querySelector('[data-rd-paragraph-text="' + Number(note.paragraphIndex) + '"]');
+        if (paragraph) applyReadingNoteToParagraph(paragraph, note);
+      });
+
+    updateReadingNotesToggle();
 
     bodyEl.querySelectorAll('[data-rd-vocab]').forEach(chip => {
       chip.addEventListener('click', () => {
@@ -1595,13 +1870,12 @@
         const found = allV.find(v => norm(v.term) === q || norm(v.term).includes(q) || q.includes(norm(v.term)));
         document.getElementById('rd-pop-term').textContent = found ? found.term : raw;
         document.getElementById('rd-pop-ipa').textContent = found ? found.ipa : '';
-        document.getElementById('rd-pop-vi').textContent = found ? `${found.vi} — 💡 ${found.tip}` : 'Cụm từ vựng trọng tâm trong bài đọc.';
+        document.getElementById('rd-pop-vi').textContent = found ? found.vi + ' — 💡 ' + found.tip : 'Cụm từ vựng trọng tâm trong bài đọc.';
         document.getElementById('rd-vocab-popup').classList.remove('hidden');
         window.AudioStudio.speak(found ? found.term : raw);
       });
     });
   }
-
   function gradeActiveReading() {
     const rd = (window.SCHOOL_READINGS || [])[activeReadingIdx];
     if (!rd) return;
@@ -2111,6 +2385,59 @@
     });
 
     // Reading Workbook Events
+    const passageBody = document.getElementById('rd-passage-body');
+    passageBody.addEventListener('mouseup', () => window.setTimeout(openReadingNoteForSelection, 0));
+    passageBody.addEventListener('keyup', (event) => {
+      if (event.shiftKey || event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+        window.setTimeout(openReadingNoteForSelection, 0);
+      }
+    });
+    passageBody.addEventListener('click', (event) => {
+      const marker = event.target.closest('.reading-note-ruby');
+      if (!marker) return;
+      const note = readingNoteItems.find(item => String(item.id) === marker.dataset.rdNoteId);
+      if (note) openReadingNotePopup(marker.getBoundingClientRect(), note);
+    });
+
+    document.getElementById('reading-toggle-notes').addEventListener('click', () => {
+      const rd = getActiveReading();
+      if (!rd) return;
+      readingNotesVisible = !readingNotesVisible;
+      try {
+        localStorage.setItem(getReadingNotesVisibilityKey(rd), readingNotesVisible ? 'visible' : 'hidden');
+      } catch (e) {}
+      updateReadingNotesToggle();
+    });
+
+    document.getElementById('rd-note-colors').addEventListener('click', (event) => {
+      const colorButton = event.target.closest('[data-note-color]');
+      if (!colorButton) return;
+      selectedReadingNoteColor = colorButton.dataset.noteColor;
+      updateReadingNoteColorUI();
+    });
+    document.getElementById('rd-note-save').addEventListener('click', saveReadingNote);
+    document.getElementById('rd-note-cancel').addEventListener('click', () => {
+      closeReadingNotePopup();
+      const selection = window.getSelection();
+      if (selection) selection.removeAllRanges();
+    });
+    document.getElementById('rd-note-delete').addEventListener('click', deleteReadingNote);
+    document.getElementById('rd-note-input').addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        saveReadingNote();
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        closeReadingNotePopup();
+      }
+    });
+    document.addEventListener('mousedown', (event) => {
+      const popup = document.getElementById('rd-note-popup');
+      if (popup.classList.contains('hidden') || popup.contains(event.target)) return;
+      if (event.target.closest('.reading-note-ruby')) return;
+      closeReadingNotePopup();
+    }, true);
+
     document.getElementById('reading-speak-passage').addEventListener('click', () => {
       const rd = (window.SCHOOL_READINGS || [])[activeReadingIdx];
       if (!rd) return;
