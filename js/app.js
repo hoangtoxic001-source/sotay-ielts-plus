@@ -2387,6 +2387,7 @@
     // Reading Workbook Events
     const passageBody = document.getElementById('rd-passage-body');
     passageBody.addEventListener('mouseup', () => window.setTimeout(openReadingNoteForSelection, 0));
+    passageBody.addEventListener('touchend', () => window.setTimeout(openReadingNoteForSelection, 80), { passive: true });
     passageBody.addEventListener('keyup', (event) => {
       if (event.shiftKey || event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
         window.setTimeout(openReadingNoteForSelection, 0);
