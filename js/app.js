@@ -1334,18 +1334,39 @@
   }
 
   function getReadingTextOffset(root, targetNode, targetOffset) {
-    if (!targetNode || targetNode.nodeType !== Node.TEXT_NODE) return -1;
+    if (!targetNode) return -1;
+
+    const point = document.createRange();
+    try {
+      point.setStart(targetNode, targetOffset);
+      point.collapse(true);
+    } catch (e) {
+      return -1;
+    }
+
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     let total = 0;
     let node;
     while ((node = walker.nextNode())) {
       if (node.parentElement && node.parentElement.closest('.reading-note-annotation')) continue;
-      if (node === targetNode) return total + Math.min(targetOffset, node.nodeValue.length);
+      if (node === targetNode) return total + Math.max(0, Math.min(targetOffset, node.nodeValue.length));
+
+      const textRange = document.createRange();
+      textRange.selectNodeContents(node);
+      const relation = textRange.comparePoint(targetNode, targetOffset);
+      if (relation === -1) return total;
+      if (relation === 0) {
+        const textEnd = document.createRange();
+        textEnd.setStart(node, node.nodeValue.length);
+        textEnd.collapse(true);
+        return point.compareBoundaryPoints(Range.START_TO_START, textEnd) <= 0
+          ? total
+          : total + node.nodeValue.length;
+      }
       total += node.nodeValue.length;
     }
-    return -1;
+    return total;
   }
-
   function getReadingBoundaryAtOffset(root, target, preferNext) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     let total = 0;
@@ -1409,6 +1430,21 @@
     ruby.appendChild(base);
     ruby.appendChild(annotation);
     range.insertNode(ruby);
+  }
+
+  let readingSelectionCheckTimer = null;
+
+  function scheduleReadingNoteSelectionCheck() {
+    if (readingSelectionCheckTimer) window.clearTimeout(readingSelectionCheckTimer);
+    readingSelectionCheckTimer = window.setTimeout(() => {
+      const popup = document.getElementById('rd-note-popup');
+      if (popup && !popup.classList.contains('hidden')) return;
+      const body = document.getElementById('rd-passage-body');
+      const selection = window.getSelection();
+      if (!body || !selection || selection.isCollapsed || !selection.anchorNode || !selection.focusNode) return;
+      if (!body.contains(selection.anchorNode) || !body.contains(selection.focusNode)) return;
+      openReadingNoteForSelection();
+    }, 60);
   }
 
   function openReadingNoteForSelection() {
@@ -2386,7 +2422,10 @@
 
     // Reading Workbook Events
     const passageBody = document.getElementById('rd-passage-body');
-    passageBody.addEventListener('mouseup', () => window.setTimeout(openReadingNoteForSelection, 0));
+    // Listen at document level as well: mouseup can target nested inline spans/marks.
+    document.addEventListener('selectionchange', scheduleReadingNoteSelectionCheck);
+    document.addEventListener('mouseup', scheduleReadingNoteSelectionCheck);
+    passageBody.addEventListener('mouseup', scheduleReadingNoteSelectionCheck);
     passageBody.addEventListener('touchend', () => window.setTimeout(openReadingNoteForSelection, 80), { passive: true });
     passageBody.addEventListener('keyup', (event) => {
       if (event.shiftKey || event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
