@@ -1,0 +1,341 @@
+/* ==========================================================================
+   SỔ TAY IELTS PLUS • REFINED PASTEL STATIONERY & BENTO DESIGN SYSTEM v2.0
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #FAF7F0;
+  --bg-paper: #FFFDF9;
+  --bg-subtle: #F4EFE6;
+  --ink: #25283D;
+  --ink-soft: #4A4E69;
+  --muted: #6E7285;
+  --border-ink: #25283D;
+  --border-soft: #E5DDD0;
+
+  --mint: #52B788;
+  --mint-soft: #E3F6EC;
+  --mint-deep: #1B6542;
+
+  --lavender: #8B78E6;
+  --lavender-soft: #EFEBFD;
+  --lavender-deep: #4A35A8;
+
+  --sky: #569EE6;
+  --sky-soft: #E5F1FD;
+  --sky-deep: #185899;
+
+  --butter: #F3C446;
+  --butter-soft: #FEF7DC;
+  --butter-deep: #8A6100;
+
+  --coral: #EE7E62;
+  --coral-soft: #FDEBE6;
+  --coral-deep: #B23A1D;
+
+  --rose-soft: #FCE8F1;
+  --rose-deep: #9D1D58;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(#DDD4C4 1.15px, transparent 1.15px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+}
+
+.font-mono-ipa {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ==========================================================================
+   STATIONERY BENTO CARDS & WASHI TAPE ACCENTS
+   ========================================================================== */
+.bento-card {
+  background: var(--bg-paper);
+  border: 1.5px solid var(--border-ink);
+  border-radius: 22px;
+  box-shadow: 0 4px 0 #E4DCCD, 0 10px 24px -12px rgba(37, 40, 61, 0.1);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bento-card-soft {
+  background: var(--bg-paper);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 20px;
+  box-shadow: 0 6px 18px -8px rgba(37, 40, 61, 0.08);
+}
+
+.bento-interactive {
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+}
+
+.bento-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #D8CEBC, 0 14px 28px -12px rgba(37, 40, 61, 0.14);
+}
+
+.bento-interactive:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 #D8CEBC;
+}
+
+/* Tactile Buttons */
+.btn-tactile {
+  border: 1.5px solid var(--border-ink);
+  box-shadow: 0 2.5px 0 var(--border-ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.btn-tactile:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 3.5px 0 var(--border-ink);
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow: 0 1px 0 var(--border-ink);
+}
+
+.btn-tactile:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Washi Tape Decorative Strips */
+.washi-tape {
+  position: relative;
+}
+
+.washi-tape::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 78px;
+  height: 18px;
+  border-radius: 3px;
+  opacity: 0.85;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.35) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+  border: 1px solid rgba(37, 40, 61, 0.12);
+}
+
+.washi-mint::before { background-color: #B9EBD0; }
+.washi-butter::before { background-color: #FBE49C; transform: translateX(-50%) rotate(1.4deg); }
+.washi-lavender::before { background-color: #D7CEFA; }
+.washi-coral::before { background-color: #FAC8BA; transform: translateX(-50%) rotate(1.2deg); }
+
+/* Ruled Notebook Lines */
+.ruled-paper {
+  background-color: #FFFDF9;
+  background-image: linear-gradient(to bottom, transparent 31px, rgba(220, 210, 194, 0.48) 32px);
+  background-size: 100% 32px;
+}
+
+/* ==========================================================================
+   3D FLASHCARD & MINI FLIP CARDS
+   ========================================================================== */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.flip-3d-inner {
+  position: relative;
+  width: 100%;
+  min-height: 460px;
+  transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-3d-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-3d-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 26px;
+  background: var(--bg-paper);
+  border: 2px solid var(--border-ink);
+  box-shadow: 0 6px 0 #DFD6C5, 0 18px 36px -16px rgba(37, 40, 61, 0.16);
+  display: flex;
+  flex-direction: column;
+}
+
+.flip-3d-back {
+  transform: rotateY(180deg);
+  overflow-y: auto;
+}
+
+/* Quick 3-Card Dashboard Mini Flip */
+.mini-flip-card {
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+.mini-flip-card:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================================
+   AUDIO EQUALIZER & ANIMATIONS
+   ========================================================================== */
+@keyframes eqBounce {
+  0%, 100% { height: 4px; }
+  50% { height: 16px; }
+}
+
+.eq-bar {
+  width: 3px;
+  height: 4px;
+  border-radius: 99px;
+  background-color: var(--mint-deep);
+  display: inline-block;
+}
+
+.is-speaking .eq-bar:nth-child(1) { animation: eqBounce 0.55s infinite ease-in-out 0s; }
+.is-speaking .eq-bar:nth-child(2) { animation: eqBounce 0.55s infinite ease-in-out 0.15s; }
+.is-speaking .eq-bar:nth-child(3) { animation: eqBounce 0.55s infinite ease-in-out 0.3s; }
+.is-speaking .eq-bar:nth-child(4) { animation: eqBounce 0.55s infinite ease-in-out 0.1s; }
+
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: shakeX 0.36s ease-in-out;
+}
+
+@keyframes popScale {
+  0% { transform: scale(0.94); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-pop {
+  animation: popScale 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* IELTS Form Paper Styling for Listening Module 2 */
+.ielts-exam-sheet {
+  background: #FFFFFF;
+  border: 2px solid #25283D;
+  border-radius: 18px;
+  box-shadow: 0 5px 0 #DAD1C1;
+  position: relative;
+}
+
+.ielts-blank-input {
+  border: none;
+  border-bottom: 2px dashed #569EE6;
+  background: #F4F9FF;
+  padding: 2px 8px;
+  border-radius: 6px 6px 0 0;
+  font-weight: 700;
+  color: #185899;
+  min-width: 130px;
+  transition: all 0.15s ease;
+}
+
+.ielts-blank-input:focus {
+  outline: none;
+  border-bottom-style: solid;
+  border-bottom-color: #25283D;
+  background: #FEF7DC;
+  color: #25283D;
+}
+
+.ielts-blank-input.is-correct {
+  background: #E3F6EC;
+  border-bottom: 2px solid #1B6542;
+  color: #1B6542;
+}
+
+.ielts-blank-input.is-wrong {
+  background: #FDEBE6;
+  border-bottom: 2px solid #B23A1D;
+  color: #B23A1D;
+}
+
+/* Reading Passage Highlighting */
+.reading-clue-highlight {
+  background: linear-gradient(120deg, #FEF08A 0%, #FDE047 100%);
+  padding: 1px 5px;
+  border-radius: 6px;
+  font-weight: 700;
+  box-shadow: 0 0 0 1px rgba(138, 97, 0, 0.25);
+}
+
+.reading-vocab-chip {
+  background: #EFEBFD;
+  color: #4A35A8;
+  padding: 0 5px;
+  border-radius: 5px;
+  font-weight: 700;
+  cursor: pointer;
+  border-bottom: 1.5px dotted #8B78E6;
+  transition: background-color 0.15s ease;
+}
+
+.reading-vocab-chip:hover {
+  background: #DCD3FA;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F3EDE2;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #CFC3AE;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B5A68E;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Mobile bottom nav safe padding */
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: 78px;
+  }
+}
