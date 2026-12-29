@@ -287,7 +287,7 @@ h1, h2, h3, h4, .font-display {
 /* Reading Passage Highlighting */
 .reading-clue-highlight {
   background: linear-gradient(120deg, #FEF08A 0%, #FDE047 100%);
-  padding: 1px 5px;
+  padding: 1px 4px;
   border-radius: 6px;
   font-weight: 700;
   box-shadow: 0 0 0 1px rgba(138, 97, 0, 0.25);
@@ -296,8 +296,8 @@ h1, h2, h3, h4, .font-display {
 .reading-vocab-chip {
   background: #EFEBFD;
   color: #4A35A8;
-  padding: 0 5px;
-  border-radius: 5px;
+  padding: 1px 6px;
+  border-radius: 6px;
   font-weight: 700;
   cursor: pointer;
   border-bottom: 1.5px dotted #8B78E6;
@@ -306,6 +306,180 @@ h1, h2, h3, h4, .font-display {
 
 .reading-vocab-chip:hover {
   background: #DCD3FA;
+}
+
+/* ==========================================================================
+   MINI GOOGLE DOCS READING ANNOTATIONS (<ruby>, <rt>, UNDERLINE & COMMENTS)
+   ========================================================================== */
+.rd-notebook-passage p {
+  line-height: 2.38;
+  letter-spacing: 0.005em;
+}
+
+.rd-user-mark {
+  cursor: pointer;
+  border-radius: 6px;
+  transition: filter 0.15s ease, box-shadow 0.2s ease, background-color 0.18s ease;
+}
+
+.rd-user-mark.has-short-note {
+  display: ruby;
+  ruby-position: over;
+  ruby-align: center;
+}
+
+.rd-user-mark.no-short-note {
+  display: inline;
+}
+
+.rd-user-mark .rd-mark-base {
+  border-radius: 6px;
+  padding: 1.5px 4px;
+  margin: 0 0.5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.rd-user-mark:hover .rd-mark-base {
+  filter: brightness(0.96);
+  box-shadow: 0 0 0 1.5px rgba(37, 40, 61, 0.22);
+}
+
+/* 3 Soft Pastel Highlight Tones (Distinct from Purple System Vocab) */
+.rd-user-mark.hl-yellow .rd-mark-base {
+  background-color: #FEF3C7;
+}
+.rd-user-mark.hl-green .rd-mark-base {
+  background-color: #DCFCE7;
+}
+.rd-user-mark.hl-pink .rd-mark-base {
+  background-color: #FCE7F3;
+}
+.rd-user-mark.hl-none .rd-mark-base {
+  background-color: transparent;
+  padding: 1px 1px;
+}
+
+/* Clean Underline (2px thickness + 4px offset so p, g, y, j stay clean) */
+.rd-user-mark.ul-solid .rd-mark-base {
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: auto;
+}
+
+.rd-user-mark.ul-dashed .rd-mark-base {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: auto;
+}
+
+.rd-user-mark.hl-yellow.ul-solid .rd-mark-base,
+.rd-user-mark.hl-yellow.ul-dashed .rd-mark-base,
+.rd-user-mark.hl-none.ul-solid .rd-mark-base,
+.rd-user-mark.hl-none.ul-dashed .rd-mark-base {
+  text-decoration-color: #B45309;
+}
+.rd-user-mark.hl-green.ul-solid .rd-mark-base,
+.rd-user-mark.hl-green.ul-dashed .rd-mark-base {
+  text-decoration-color: #15803D;
+}
+.rd-user-mark.hl-pink.ul-solid .rd-mark-base,
+.rd-user-mark.hl-pink.ul-dashed .rd-mark-base {
+  text-decoration-color: #BE185D;
+}
+
+/* Interlinear Pencil Gloss (<rt> ~11px above the word) */
+.rd-user-mark .rd-mark-rt {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  padding: 0 3px 1px;
+  user-select: none;
+  -webkit-user-select: none;
+  white-space: nowrap;
+  transition: opacity 0.18s ease, filter 0.18s ease, transform 0.18s ease;
+}
+
+.rd-user-mark.hl-yellow .rd-mark-rt,
+.rd-user-mark.hl-none .rd-mark-rt {
+  color: #92400E;
+}
+.rd-user-mark.hl-green .rd-mark-rt {
+  color: #166534;
+}
+.rd-user-mark.hl-pink .rd-mark-rt {
+  color: #9D174D;
+}
+
+/* Self-Test Mode ("Ẩn ghi chú"): Hide <rt> until hover or 1st tap (.is-peeked) */
+.rd-notebook-passage.hide-user-notes .rd-user-mark .rd-mark-rt {
+  opacity: 0;
+  filter: blur(3px);
+  transform: translateY(2px);
+}
+
+.rd-notebook-passage.hide-user-notes .rd-user-mark:hover .rd-mark-rt,
+.rd-notebook-passage.hide-user-notes .rd-user-mark.is-peeked .rd-mark-rt {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+/* Subtle Comment Bubble Indicator for Long Notes */
+.rd-mark-comment-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: super;
+  font-size: 10px;
+  line-height: 1;
+  margin-left: 2px;
+  padding: 1px 3.5px;
+  border-radius: 999px;
+  background: #FEF3C7;
+  border: 1px solid #D97706;
+  color: #92400E;
+  font-weight: 800;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.rd-user-mark.hl-green .rd-mark-comment-dot {
+  background: #DCFCE7;
+  border-color: #16A34A;
+  color: #166534;
+}
+
+.rd-user-mark.hl-pink .rd-mark-comment-dot {
+  background: #FCE7F3;
+  border-color: #DB2777;
+  color: #9D174D;
+}
+
+.rd-mark-comment-dot:hover {
+  transform: scale(1.14);
+}
+
+/* 2-Way Link Pulse Highlight Animation */
+@keyframes rdPulseGlow {
+  0% { box-shadow: 0 0 0 0 rgba(243, 196, 70, 0.85); }
+  50% { box-shadow: 0 0 0 7px rgba(243, 196, 70, 0.28); }
+  100% { box-shadow: 0 0 0 0 rgba(243, 196, 70, 0); }
+}
+
+.rd-pulse-target,
+.rd-user-mark.rd-pulse-target .rd-mark-base {
+  animation: rdPulseGlow 1.15s ease-out 2;
+  outline: 2px solid #25283D;
+  outline-offset: 2px;
 }
 
 /* Custom Scrollbars */
@@ -339,131 +513,3 @@ h1, h2, h3, h4, .font-display {
     padding-bottom: 78px;
   }
 }
-
-
-/* Personal pencil-style notes on IELTS reading passages */
-#rd-passage-body > p {
-  line-height: 2.3;
-}
-
-.reading-note-ruby {
-  ruby-position: over;
-  cursor: pointer;
-  border-radius: 5px;
-  outline-offset: 2px;
-}
-
-.reading-note-base {
-  border-radius: 5px;
-  padding: 0 2px;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-
-.reading-note-ruby[data-note-color="yellow"] .reading-note-base { background: #FFF1B8; }
-.reading-note-ruby[data-note-color="green"] .reading-note-base { background: #DDF3E3; }
-.reading-note-ruby[data-note-color="pink"] .reading-note-base { background: #FCE2EC; }
-
-.reading-note-annotation {
-  font-size: 11px;
-  font-weight: 400;
-  line-height: 1.1;
-  color: rgba(74, 78, 105, 0.82);
-  padding: 0 2px;
-  text-align: center;
-  white-space: nowrap;
-  transition: opacity 0.15s ease, filter 0.15s ease;
-}
-
-#rd-passage-body.reading-notes-hidden .reading-note-annotation {
-  opacity: 0;
-  filter: blur(3px);
-  user-select: none;
-}
-
-#rd-passage-body.reading-notes-hidden .reading-note-ruby:hover .reading-note-annotation,
-#rd-passage-body.reading-notes-hidden .reading-note-ruby:focus .reading-note-annotation,
-#rd-passage-body.reading-notes-hidden .reading-note-ruby:active .reading-note-annotation {
-  opacity: 1;
-  filter: none;
-}
-
-.reading-note-toggle {
-  border: 1px solid rgba(138, 97, 0, 0.22);
-  white-space: nowrap;
-  transition: background-color 0.15s ease, transform 0.15s ease;
-}
-
-.reading-note-toggle:hover { background: #FBE9A9; }
-.reading-note-toggle:focus-visible,
-.reading-note-swatch:focus-visible,
-.reading-note-ruby:focus-visible {
-  outline: 2px solid #8B78E6;
-  outline-offset: 2px;
-}
-
-.reading-note-editor {
-  position: fixed;
-  z-index: 80;
-  width: min(340px, calc(100vw - 24px));
-  padding: 13px;
-  background: #FFFDF9;
-  border: 1.5px solid #25283D;
-  border-radius: 16px;
-  box-shadow: 0 8px 0 rgba(37, 40, 61, 0.08), 0 16px 38px rgba(37, 40, 61, 0.2);
-}
-
-.reading-note-input {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  border: 1px solid rgba(37, 40, 61, 0.25);
-  border-radius: 10px;
-  padding: 9px 10px;
-  background: #FAF7F0;
-  color: #25283D;
-  font-size: 13px;
-  outline: none;
-}
-
-.reading-note-input:focus {
-  border-color: #8B78E6;
-  box-shadow: 0 0 0 3px rgba(139, 120, 230, 0.14);
-}
-
-.reading-note-colors {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 9px;
-}
-
-.reading-note-swatch {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 7px;
-  border: 1px solid rgba(37, 40, 61, 0.16);
-  border-radius: 9px;
-  color: #4A4E69;
-  font-size: 10px;
-  font-weight: 700;
-  background: #FFFFFF;
-}
-
-.reading-note-swatch.is-selected {
-  border-color: #25283D;
-  box-shadow: 0 0 0 1px #25283D;
-  color: #25283D;
-}
-
-.reading-note-color-dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  border: 1px solid rgba(37, 40, 61, 0.18);
-}
-
-.reading-note-swatch[data-note-color="yellow"] .reading-note-color-dot { background: #FFF1B8; }
-.reading-note-swatch[data-note-color="green"] .reading-note-color-dot { background: #DDF3E3; }
-.reading-note-swatch[data-note-color="pink"] .reading-note-color-dot { background: #FCE2EC; }
